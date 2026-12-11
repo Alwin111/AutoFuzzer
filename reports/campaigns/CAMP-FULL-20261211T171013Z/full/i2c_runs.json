@@ -1,0 +1,242 @@
+{
+ "campaign": "CAMP-FULL-20261211T171013Z",
+ "protocol": "i2c",
+ "dur_s": 65,
+ "preflight": {
+  "n": 4,
+  "t_us": 2850168,
+  "ev": "cli_resp",
+  "cmd": "PREFLIGHT",
+  "ok": true,
+  "if": "i2c",
+  "begin": "ok",
+  "addr_ack": true,
+  "diag_reply": true,
+  "note": "address probe = DIAG write endTransmission()==0 (addr_ack); no reply does not prove DUT application alive"
+ },
+ "runs": [
+  {
+   "run": "i2c_full_s3235840001",
+   "seed": 3235840001,
+   "completed": true,
+   "tests": 1299,
+   "phases": {
+    "BASELINE": 100,
+    "BOUNDARY": 100,
+    "OVERLENGTH": 100,
+    "CHECKSUM": 100,
+    "MALFORMED": 100,
+    "RANDOM": 100,
+    "FREEFORM": 699
+   },
+   "results": {
+    "PASS": 636,
+    "REJECTED": 663
+   },
+   "boots": [
+    1
+   ]
+  },
+  {
+   "run": "i2c_full_s3235840008",
+   "seed": 3235840008,
+   "completed": true,
+   "tests": 1299,
+   "phases": {
+    "BASELINE": 100,
+    "BOUNDARY": 100,
+    "OVERLENGTH": 100,
+    "CHECKSUM": 100,
+    "MALFORMED": 100,
+    "RANDOM": 100,
+    "FREEFORM": 699
+   },
+   "results": {
+    "PASS": 646,
+    "REJECTED": 653
+   },
+   "boots": [
+    1
+   ]
+  },
+  {
+   "run": "i2c_full_s3235840015",
+   "seed": 3235840015,
+   "completed": true,
+   "tests": 1299,
+   "phases": {
+    "BASELINE": 100,
+    "BOUNDARY": 100,
+    "OVERLENGTH": 100,
+    "CHECKSUM": 100,
+    "MALFORMED": 100,
+    "RANDOM": 100,
+    "FREEFORM": 699
+   },
+   "results": {
+    "PASS": 627,
+    "REJECTED": 672
+   },
+   "boots": [
+    1
+   ]
+  },
+  {
+   "run": "i2c_full_s3235840022",
+   "seed": 3235840022,
+   "completed": true,
+   "tests": 1299,
+   "phases": {
+    "BASELINE": 100,
+    "BOUNDARY": 100,
+    "OVERLENGTH": 100,
+    "CHECKSUM": 100,
+    "MALFORMED": 100,
+    "RANDOM": 100,
+    "FREEFORM": 699
+   },
+   "results": {
+    "PASS": 641,
+    "REJECTED": 658
+   },
+   "boots": [
+    1
+   ]
+  },
+  {
+   "run": "i2c_full_s3235840029",
+   "seed": 3235840029,
+   "completed": true,
+   "tests": 1299,
+   "phases": {
+    "BASELINE": 100,
+    "BOUNDARY": 100,
+    "OVERLENGTH": 100,
+    "CHECKSUM": 100,
+    "MALFORMED": 100,
+    "RANDOM": 100,
+    "FREEFORM": 699
+   },
+   "results": {
+    "PASS": 627,
+    "REJECTED": 671,
+    "UNCONFIRMED": 1
+   },
+   "boots": [
+    1
+   ]
+  },
+  {
+   "run": "i2c_full_s3235840036",
+   "seed": 3235840036,
+   "completed": true,
+   "tests": 1298,
+   "phases": {
+    "BASELINE": 100,
+    "BOUNDARY": 100,
+    "OVERLENGTH": 100,
+    "CHECKSUM": 100,
+    "MALFORMED": 100,
+    "RANDOM": 100,
+    "FREEFORM": 698
+   },
+   "results": {
+    "PASS": 604,
+    "REJECTED": 693,
+    "UNCONFIRMED": 1
+   },
+   "boots": [
+    1
+   ]
+  },
+  {
+   "run": "i2c_full_s3235840043",
+   "seed": 3235840043,
+   "completed": true,
+   "tests": 1299,
+   "phases": {
+    "BASELINE": 100,
+    "BOUNDARY": 100,
+    "OVERLENGTH": 100,
+    "CHECKSUM": 100,
+    "MALFORMED": 100,
+    "RANDOM": 100,
+    "FREEFORM": 699
+   },
+   "results": {
+    "PASS": 663,
+    "REJECTED": 636
+   },
+   "boots": [
+    1
+   ]
+  },
+  {
+   "run": "i2c_full_s3235840050",
+   "seed": 3235840050,
+   "completed": true,
+   "tests": 1299,
+   "phases": {
+    "BASELINE": 100,
+    "BOUNDARY": 100,
+    "OVERLENGTH": 100,
+    "CHECKSUM": 100,
+    "MALFORMED": 100,
+    "RANDOM": 100,
+    "FREEFORM": 699
+   },
+   "results": {
+    "PASS": 650,
+    "REJECTED": 649
+   },
+   "boots": [
+    1
+   ]
+  },
+  {
+   "run": "i2c_full_s3235840057",
+   "seed": 3235840057,
+   "completed": true,
+   "tests": 1299,
+   "phases": {
+    "BASELINE": 100,
+    "BOUNDARY": 100,
+    "OVERLENGTH": 100,
+    "CHECKSUM": 100,
+    "MALFORMED": 100,
+    "RANDOM": 100,
+    "FREEFORM": 699
+   },
+   "results": {
+    "PASS": 646,
+    "REJECTED": 652,
+    "UNCONFIRMED": 1
+   },
+   "boots": [
+    1
+   ]
+  },
+  {
+   "run": "i2c_full_s3235840064",
+   "seed": 3235840064,
+   "completed": true,
+   "tests": 1299,
+   "phases": {
+    "BASELINE": 100,
+    "BOUNDARY": 100,
+    "OVERLENGTH": 100,
+    "CHECKSUM": 100,
+    "MALFORMED": 100,
+    "RANDOM": 100,
+    "FREEFORM": 699
+   },
+   "results": {
+    "PASS": 642,
+    "REJECTED": 657
+   },
+   "boots": [
+    1
+   ]
+  }
+ ]
+}

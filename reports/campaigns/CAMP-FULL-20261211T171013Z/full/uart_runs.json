@@ -1,0 +1,241 @@
+{
+ "campaign": "CAMP-FULL-20261211T171013Z",
+ "protocol": "uart",
+ "dur_s": 65,
+ "preflight": {
+  "n": 4,
+  "t_us": 2875273,
+  "ev": "cli_resp",
+  "cmd": "PREFLIGHT",
+  "ok": true,
+  "if": "uart",
+  "begin": "ok",
+  "diag_reply": false,
+  "rx_bytes": 0,
+  "loop_free": true,
+  "note": "UART has no passive probe; no reply does not prove DUT absent, use heartbeat/DIAG evidence"
+ },
+ "runs": [
+  {
+   "run": "uart_full_s3235840001",
+   "seed": 3235840001,
+   "completed": true,
+   "tests": 648,
+   "phases": {
+    "BASELINE": 50,
+    "BOUNDARY": 50,
+    "OVERLENGTH": 50,
+    "CHECKSUM": 50,
+    "MALFORMED": 50,
+    "RANDOM": 49,
+    "FREEFORM": 349
+   },
+   "results": {
+    "PASS": 323,
+    "REJECTED": 325
+   },
+   "boots": [
+    1
+   ]
+  },
+  {
+   "run": "uart_full_s3235840008",
+   "seed": 3235840008,
+   "completed": true,
+   "tests": 648,
+   "phases": {
+    "BASELINE": 50,
+    "BOUNDARY": 50,
+    "OVERLENGTH": 50,
+    "CHECKSUM": 50,
+    "MALFORMED": 50,
+    "RANDOM": 49,
+    "FREEFORM": 349
+   },
+   "results": {
+    "PASS": 324,
+    "REJECTED": 324
+   },
+   "boots": [
+    1
+   ]
+  },
+  {
+   "run": "uart_full_s3235840015",
+   "seed": 3235840015,
+   "completed": true,
+   "tests": 648,
+   "phases": {
+    "BASELINE": 50,
+    "BOUNDARY": 50,
+    "OVERLENGTH": 50,
+    "CHECKSUM": 50,
+    "MALFORMED": 50,
+    "RANDOM": 49,
+    "FREEFORM": 349
+   },
+   "results": {
+    "PASS": 316,
+    "REJECTED": 331,
+    "UNCONFIRMED": 1
+   },
+   "boots": [
+    1
+   ]
+  },
+  {
+   "run": "uart_full_s3235840022",
+   "seed": 3235840022,
+   "completed": true,
+   "tests": 648,
+   "phases": {
+    "BASELINE": 50,
+    "BOUNDARY": 50,
+    "OVERLENGTH": 50,
+    "CHECKSUM": 50,
+    "MALFORMED": 50,
+    "RANDOM": 49,
+    "FREEFORM": 349
+   },
+   "results": {
+    "PASS": 330,
+    "REJECTED": 318
+   },
+   "boots": [
+    1
+   ]
+  },
+  {
+   "run": "uart_full_s3235840029",
+   "seed": 3235840029,
+   "completed": true,
+   "tests": 648,
+   "phases": {
+    "BASELINE": 50,
+    "BOUNDARY": 50,
+    "OVERLENGTH": 50,
+    "CHECKSUM": 50,
+    "MALFORMED": 50,
+    "RANDOM": 49,
+    "FREEFORM": 349
+   },
+   "results": {
+    "PASS": 325,
+    "REJECTED": 323
+   },
+   "boots": [
+    1
+   ]
+  },
+  {
+   "run": "uart_full_s3235840036",
+   "seed": 3235840036,
+   "completed": true,
+   "tests": 647,
+   "phases": {
+    "BASELINE": 50,
+    "BOUNDARY": 50,
+    "OVERLENGTH": 50,
+    "CHECKSUM": 50,
+    "MALFORMED": 50,
+    "RANDOM": 49,
+    "FREEFORM": 348
+   },
+   "results": {
+    "PASS": 341,
+    "REJECTED": 306
+   },
+   "boots": [
+    1
+   ]
+  },
+  {
+   "run": "uart_full_s3235840043",
+   "seed": 3235840043,
+   "completed": true,
+   "tests": 648,
+   "phases": {
+    "BASELINE": 50,
+    "BOUNDARY": 50,
+    "OVERLENGTH": 50,
+    "CHECKSUM": 50,
+    "MALFORMED": 50,
+    "RANDOM": 49,
+    "FREEFORM": 349
+   },
+   "results": {
+    "PASS": 314,
+    "REJECTED": 334
+   },
+   "boots": [
+    1
+   ]
+  },
+  {
+   "run": "uart_full_s3235840050",
+   "seed": 3235840050,
+   "completed": true,
+   "tests": 648,
+   "phases": {
+    "BASELINE": 50,
+    "BOUNDARY": 50,
+    "OVERLENGTH": 50,
+    "CHECKSUM": 50,
+    "MALFORMED": 50,
+    "RANDOM": 49,
+    "FREEFORM": 349
+   },
+   "results": {
+    "PASS": 334,
+    "REJECTED": 314
+   },
+   "boots": [
+    1
+   ]
+  },
+  {
+   "run": "uart_full_s3235840057",
+   "seed": 3235840057,
+   "completed": true,
+   "tests": 648,
+   "phases": {
+    "BASELINE": 50,
+    "BOUNDARY": 50,
+    "OVERLENGTH": 50,
+    "CHECKSUM": 50,
+    "MALFORMED": 50,
+    "RANDOM": 49,
+    "FREEFORM": 349
+   },
+   "results": {
+    "PASS": 329,
+    "REJECTED": 319
+   },
+   "boots": [
+    1
+   ]
+  },
+  {
+   "run": "uart_full_s3235840064",
+   "seed": 3235840064,
+   "completed": true,
+   "tests": 648,
+   "phases": {
+    "BASELINE": 50,
+    "BOUNDARY": 50,
+    "OVERLENGTH": 50,
+    "CHECKSUM": 50,
+    "MALFORMED": 50,
+    "RANDOM": 49,
+    "FREEFORM": 349
+   },
+   "results": {
+    "PASS": 307,
+    "REJECTED": 341
+   },
+   "boots": [
+    1
+   ]
+  }
+ ]
+}
