@@ -33,6 +33,7 @@ About 60% of tests are VALID frames (baseline and mutations that stay valid). Cl
 Regression: see `campaigns/CAMP-20261211T114824Z/debugging/regression_results.md`.
 
 ## 5. Limitations (state these in any publication)
+- **Mutation phases reached.** The controller runs in phases. The 2,750 fault-free tests contain only the BASELINE and BOUNDARY phases (classes VALID, EMPTY, RANDOM, MAX_LEN, OVERLENGTH, TRUNCATED). The later mutation classes (BAD_CHECKSUM, BAD_HEADER, BAD_LEN, SEQ_JUMP) were only reached in the 30 s seeded-fault UART runs (CAMP-FAULT-20261211T161352Z: 66 BAD_CHECKSUM, 28 BAD_HEADER, 21 BAD_LEN, 9 SEQ_JUMP frames in three F2 runs). The fault-free runs were too short (4-10 s) to get there. So the NAK-CRC path and the later mutations have no fault-free (clean DUT) result on any protocol.
 - In the 2,750 fault-free tests there were no failures. Recovery was exercised on hardware only in the seeded-fault runs of section 6; replay-by-seed and minimisation were not exercised on hardware.
 - Pin wiring differs between campaigns (UART/SPI/first-integration: original ESP32 config; I2C and later: SDA/SCL swapped, and UART TX/RX swapped, in the ESP32 pin config). SPI chip select was later found disconnected, so SPI was not re-verified after rewiring; SPI results are from the earlier wiring.
 - No single run exercised UART+SPI+I2C simultaneously; the combined firmware was driven one protocol at a time.
