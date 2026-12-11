@@ -1,0 +1,68 @@
+Computed project configuration for /home/spartan/inctf26_frimware/AutoFuzzer/firmware/dut/stm32
+common_stm32
+------------
+platform           =  ststm32@19.7.1
+platform_packages  =  platformio/framework-arduinoststm32@4.21200.0
+                      platformio/toolchain-gccarmnoneeabi@1.120301.0
+framework          =  arduino
+board              =  nucleo_f446re
+upload_protocol    =  stlink
+monitor_speed      =  115200
+src_dir            =  src
+extra_scripts      =  pre:../../../tools/inject_version.py
+build_flags        =  -I../common
+                      -DHAL_UART_MODULE_ENABLED
+                      -Wall
+                      -Wextra
+
+env:nucleo_uart
+---------------
+extends            =  common_stm32
+platform           =  ststm32@19.7.1
+platform_packages  =  platformio/framework-arduinoststm32@4.21200.0
+                      platformio/toolchain-gccarmnoneeabi@1.120301.0
+framework          =  arduino
+board              =  nucleo_f446re
+upload_protocol    =  stlink
+monitor_speed      =  115200
+src_dir            =  src
+extra_scripts      =  pre:../../../tools/inject_version.py
+build_flags        =  -I../common
+                      -DHAL_UART_MODULE_ENABLED
+                      -Wall
+                      -Wextra
+
+env:nucleo_spi
+--------------
+extends            =  common_stm32
+platform           =  ststm32@19.7.1
+platform_packages  =  platformio/framework-arduinoststm32@4.21200.0
+                      platformio/toolchain-gccarmnoneeabi@1.120301.0
+framework          =  arduino
+board              =  nucleo_f446re
+upload_protocol    =  stlink
+monitor_speed      =  115200
+src_dir            =  src
+extra_scripts      =  pre:../../../tools/inject_version.py
+build_flags        =  -I../common
+                      -DHAL_UART_MODULE_ENABLED
+                      -Wall
+                      -Wextra
+
+env:nucleo_i2c
+--------------
+extends            =  common_stm32
+platform           =  ststm32@19.7.1
+platform_packages  =  platformio/framework-arduinoststm32@4.21200.0
+                      platformio/toolchain-gccarmnoneeabi@1.120301.0
+framework          =  arduino
+board              =  nucleo_f446re
+upload_protocol    =  stlink
+monitor_speed      =  115200
+src_dir            =  src
+extra_scripts      =  pre:../../../tools/inject_version.py
+build_flags        =  -I../common
+                      -DHAL_UART_MODULE_ENABLED
+                      -Wall
+                      -Wextra
+

@@ -1,0 +1,124 @@
+{
+ "meta": {
+  "campaign": "CAMP-I2C-20261211T145416Z",
+  "utc": "2026-12-11T14:54:16.494271Z",
+  "host_git": "8e63bd6",
+  "swd_chipid": "0x421",
+  "esp32_port": "/dev/ttyUSB0",
+  "scale": 1.0,
+  "precondition_note": "Automated gate: SWD chip id read; wire continuity WIRE-01; heartbeat edges; per-protocol PREFLIGHT. No human photos/DMM record (user instruction: fully automated; see decision log)."
+ },
+ "total": 760,
+ "totals": {
+  "PASS": 739,
+  "REJECTED": 21
+ },
+ "per_protocol": {
+  "i2c": {
+   "PASS": 739,
+   "REJECTED": 21
+  }
+ },
+ "runs": {
+  "i2c": [
+   {
+    "run": "valid_a",
+    "mode": "valid_only",
+    "seed": 3235823838,
+    "duration_s": 6,
+    "completed": true,
+    "packets": 120,
+    "verdict": "COMPLETED",
+    "diag_boots": [
+     1
+    ],
+    "liveness_loss": 0,
+    "raw": "raw/i2c_valid_a.jsonl"
+   },
+   {
+    "run": "fuzz_a",
+    "mode": "fuzz",
+    "seed": 3235825792,
+    "duration_s": 6,
+    "completed": true,
+    "packets": 120,
+    "verdict": "COMPLETED",
+    "diag_boots": [
+     1
+    ],
+    "liveness_loss": 0,
+    "raw": "raw/i2c_fuzz_a.jsonl"
+   },
+   {
+    "run": "fuzz_b",
+    "mode": "fuzz",
+    "seed": 3235826769,
+    "duration_s": 6,
+    "completed": true,
+    "packets": 120,
+    "verdict": "COMPLETED",
+    "diag_boots": [
+     1
+    ],
+    "liveness_loss": 0,
+    "raw": "raw/i2c_fuzz_b.jsonl"
+   },
+   {
+    "run": "fuzz_c",
+    "mode": "fuzz",
+    "seed": 3235827746,
+    "duration_s": 6,
+    "completed": true,
+    "packets": 120,
+    "verdict": "COMPLETED",
+    "diag_boots": [
+     1
+    ],
+    "liveness_loss": 0,
+    "raw": "raw/i2c_fuzz_c.jsonl"
+   },
+   {
+    "run": "random_a",
+    "mode": "random_bytes",
+    "seed": 3235828723,
+    "duration_s": 4,
+    "completed": true,
+    "packets": 80,
+    "verdict": "COMPLETED",
+    "diag_boots": [
+     1
+    ],
+    "liveness_loss": 0,
+    "raw": "raw/i2c_random_a.jsonl"
+   },
+   {
+    "run": "valid_b",
+    "mode": "valid_only",
+    "seed": 3235824815,
+    "duration_s": 4,
+    "completed": true,
+    "packets": 80,
+    "verdict": "COMPLETED",
+    "diag_boots": [
+     1
+    ],
+    "liveness_loss": 0,
+    "raw": "raw/i2c_valid_b.jsonl"
+   },
+   {
+    "run": "repeat_fuzz_a",
+    "mode": "fuzz",
+    "seed": 3235825792,
+    "duration_s": 6,
+    "completed": true,
+    "packets": 120,
+    "verdict": "COMPLETED",
+    "diag_boots": [
+     1
+    ],
+    "liveness_loss": 0,
+    "raw": "raw/i2c_repeat_fuzz_a.jsonl"
+   }
+  ]
+ }
+}

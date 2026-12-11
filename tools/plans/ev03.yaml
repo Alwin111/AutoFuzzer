@@ -1,0 +1,17 @@
+# EV-03 reference campaigns on clean DUTs (spec 12.4): F0 x 30 seeds Standard 60 s, plus 3 x Deep 300 s per cell.
+plan_id: ev03
+experiment_id: EV-03
+description: "EV-03 F0 reference campaigns: 30 x 60 s + 3 x 300 s per cell"
+stage: [1, 2]
+cells: [U1, U2, S1, S2, S3]
+faults: [0]
+seeds: {count: 30, base: 0xC0DEC0DE, step: 977, include_default: false}
+baselines:
+  - {label: B2, mode: fuzz, adaptive: 0}
+run: {duration_s: 60, policy: continue, diagpoll: 1}
+extra_blocks:
+  - {name: deep, duration_s: 300, seeds: {k_list: [0, 1, 2], base: 0xC0DEC0DE, step: 977}, suffix: "_deep"}
+pre_steps: [DUTRST, WIRING_CHECK]
+randomise: true
+order_seed: 4
+analyzer_capture: {k_list: [0], note: "one analyzer run per cell for the reply-latency distribution (spec 12.4)"}

@@ -1,0 +1,13 @@
+link,node,state,expected_v,measured_v,limit_low_v,limit_high_v,limit_source,powered_state,photo_file,operator,utc_timestamp,outcome
+Uno D2 -> divider -> GPIO16,divider node,unpowered resistance 1k (ohm),1000,UNKNOWN,UNVERIFIED,UNVERIFIED,UNVERIFIED,unpowered,UNKNOWN,UNKNOWN,UNKNOWN,NOT TESTED
+Uno D2 -> divider -> GPIO16,divider node,unpowered resistance 2k (ohm),2000,UNKNOWN,UNVERIFIED,UNVERIFIED,UNVERIFIED,unpowered,UNKNOWN,UNKNOWN,UNKNOWN,NOT TESTED
+Uno D2 -> divider -> GPIO16,divider node,HIGH,3.33,UNKNOWN,UNVERIFIED,UNVERIFIED,UNVERIFIED,Uno powered ESP32 not connected,UNKNOWN,UNKNOWN,UNKNOWN,NOT TESTED
+Uno D2 -> divider -> GPIO16,divider node,LOW,0,UNKNOWN,UNVERIFIED,UNVERIFIED,UNVERIFIED,Uno powered ESP32 not connected,UNKNOWN,UNKNOWN,UNKNOWN,NOT TESTED
+Uno D4 -> divider -> GPIO26,divider node,unpowered resistance 1k (ohm),1000,UNKNOWN,UNVERIFIED,UNVERIFIED,UNVERIFIED,unpowered,UNKNOWN,UNKNOWN,UNKNOWN,NOT TESTED
+Uno D4 -> divider -> GPIO26,divider node,unpowered resistance 2k (ohm),2000,UNKNOWN,UNVERIFIED,UNVERIFIED,UNVERIFIED,unpowered,UNKNOWN,UNKNOWN,UNKNOWN,NOT TESTED
+Uno D4 -> divider -> GPIO26,divider node,HIGH,3.33,UNKNOWN,UNVERIFIED,UNVERIFIED,UNVERIFIED,Uno powered ESP32 not connected,UNKNOWN,UNKNOWN,UNKNOWN,NOT TESTED
+Uno D4 -> divider -> GPIO26,divider node,LOW,0,UNKNOWN,UNVERIFIED,UNVERIFIED,UNVERIFIED,Uno powered ESP32 not connected,UNKNOWN,UNKNOWN,UNKNOWN,NOT TESTED
+GPIO17 -> 3.3to5V buffer -> Uno D3,buffer output,HIGH,~5,UNKNOWN,UNVERIFIED,UNVERIFIED,UNVERIFIED,both powered Uno D3 not connected,UNKNOWN,UNKNOWN,UNKNOWN,BLOCKED (buffer part UNKNOWN)
+GPIO17 -> 3.3to5V buffer -> Uno D3,buffer output,LOW,0,UNKNOWN,UNVERIFIED,UNVERIFIED,UNVERIFIED,both powered Uno D3 not connected,UNKNOWN,UNKNOWN,UNKNOWN,BLOCKED (buffer part UNKNOWN)
+I2C translator SDA/SCL,LV side idle,pull-up resistance to 3V3 (ohm),UNKNOWN,UNKNOWN,UNVERIFIED,UNVERIFIED,UNVERIFIED,unpowered,UNKNOWN,UNKNOWN,UNKNOWN,NOT TESTED
+I2C translator SDA/SCL,HV side idle,pull-up resistance to HV (ohm),UNKNOWN,UNKNOWN,UNVERIFIED,UNVERIFIED,UNVERIFIED,unpowered,UNKNOWN,UNKNOWN,UNKNOWN,NOT TESTED

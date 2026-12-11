@@ -1,0 +1,7 @@
+BOOT banner: ['AutoFuzzer fw=0.1.0-dev git=8e63bd6ccfa4-dirty flags=MEASUREMENT']
+--- VERSION ---
+#{"n":1,"t_us":2837413,"ev":"cli_resp","cmd":"VERSION","ok":true,"fw":"0.1.0-dev","git":"8e63bd6ccfa4-dirty","flags":"MEASUREMENT","prng":"xorshift32-reject-v2"}
+--- BOARD ---
+#{"n":2,"t_us":4038895,"ev":"cli_error","msg":"missing argument","cmd":"BOARD"}
+--- HBRAW ---
+#{"n":3,"t_us":5241503,"ev":"cli_resp","cmd":"HBRAW","ok":true,"edges":0,"overflow":0,"depth":0,"level":0,"last_edge_us":0}

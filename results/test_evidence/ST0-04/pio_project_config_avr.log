@@ -1,0 +1,78 @@
+Computed project configuration for /home/spartan/inctf26_frimware/AutoFuzzer/firmware/dut/avr
+common_avr
+----------
+platform           =  atmelavr@5.3.0
+platform_packages  =  platformio/framework-arduino-avr@5.4.0
+                      platformio/toolchain-atmelavr@1.70300.191015
+framework          =  arduino
+monitor_speed      =  115200
+src_dir            =  src
+extra_scripts      =  pre:../../../tools/inject_version.py
+build_flags        =  -I../common
+                      -Wall
+                      -Wextra
+
+env:uno_uart
+------------
+extends            =  common_avr
+board              =  uno
+upload_speed       =  115200
+platform           =  atmelavr@5.3.0
+platform_packages  =  platformio/framework-arduino-avr@5.4.0
+                      platformio/toolchain-atmelavr@1.70300.191015
+framework          =  arduino
+monitor_speed      =  115200
+src_dir            =  src
+extra_scripts      =  pre:../../../tools/inject_version.py
+build_flags        =  -I../common
+                      -Wall
+                      -Wextra
+
+env:uno_i2c
+-----------
+extends            =  common_avr
+board              =  uno
+upload_speed       =  115200
+platform           =  atmelavr@5.3.0
+platform_packages  =  platformio/framework-arduino-avr@5.4.0
+                      platformio/toolchain-atmelavr@1.70300.191015
+framework          =  arduino
+monitor_speed      =  115200
+src_dir            =  src
+extra_scripts      =  pre:../../../tools/inject_version.py
+build_flags        =  -I../common
+                      -Wall
+                      -Wextra
+
+env:nano_uart
+-------------
+extends            =  common_avr
+board              =  nanoatmega328new
+upload_speed       =  115200
+platform           =  atmelavr@5.3.0
+platform_packages  =  platformio/framework-arduino-avr@5.4.0
+                      platformio/toolchain-atmelavr@1.70300.191015
+framework          =  arduino
+monitor_speed      =  115200
+src_dir            =  src
+extra_scripts      =  pre:../../../tools/inject_version.py
+build_flags        =  -I../common
+                      -Wall
+                      -Wextra
+
+env:nano_i2c
+------------
+extends            =  common_avr
+board              =  nanoatmega328new
+upload_speed       =  115200
+platform           =  atmelavr@5.3.0
+platform_packages  =  platformio/framework-arduino-avr@5.4.0
+                      platformio/toolchain-atmelavr@1.70300.191015
+framework          =  arduino
+monitor_speed      =  115200
+src_dir            =  src
+extra_scripts      =  pre:../../../tools/inject_version.py
+build_flags        =  -I../common
+                      -Wall
+                      -Wextra
+

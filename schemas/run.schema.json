@@ -1,0 +1,975 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://autofuzzer.invalid/schemas/run.schema.json",
+  "title": "AutoFuzzer run.jsonl event (one JSON object per line), spec 9.7 / 19.10",
+  "description": "Each line of run.jsonl validates against this schema. Monotonic `n` is checked across lines by tools/logger.py (not expressible in JSON Schema).",
+  "definitions": {
+    "run_start": {
+      "type": "object",
+      "properties": {
+        "n": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "strictly increasing event counter"
+        },
+        "t_us": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "controller monotonic time, microseconds"
+        },
+        "host_t": {
+          "type": "number",
+          "description": "host wall-clock receive time added by tools/logger.py (never controller time)"
+        },
+        "ev": {
+          "const": "run_start"
+        },
+        "fw": {
+          "type": "string"
+        },
+        "git": {
+          "type": "string"
+        },
+        "flags": {
+          "type": "string"
+        },
+        "profile": {
+          "type": "string"
+        },
+        "board": {
+          "enum": [
+            "uno",
+            "nucleo",
+            "nano",
+            "esp32",
+            "unknown"
+          ]
+        },
+        "if": {
+          "enum": [
+            "uart",
+            "spi",
+            "i2c",
+            "loopback",
+            "none"
+          ]
+        },
+        "rate": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "interval_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "reply_timeout_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "t_hb_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "description": "effective seed; 0 is never valid (19.2) EXCEPT mode=manual (operator TX, no PRNG), enforced by allOf below"
+        },
+        "seed_requested": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "prng": {
+          "enum": [
+            "xorshift32-reject-v2",
+            "xorshift32-modulo-v1"
+          ]
+        },
+        "cfg_hash": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "policy": {
+          "enum": [
+            "stop",
+            "continue"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "fuzz",
+            "valid_only",
+            "random_bytes",
+            "wiring",
+            "manual"
+          ]
+        },
+        "adaptive": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "duration_s": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fault_build": {
+          "type": [
+            "string",
+            "integer"
+          ]
+        },
+        "force_class": {
+          "enum": [
+            "VALID",
+            "EMPTY",
+            "MAX_LEN",
+            "OVERLENGTH",
+            "BAD_CHECKSUM",
+            "TRUNCATED",
+            "RANDOM",
+            "BAD_HEADER",
+            "BAD_LEN",
+            "SEQ_JUMP"
+          ],
+          "description": "CLASS override (absent = campaign weights / CLASS ALL)"
+        },
+        "manual_id": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "TX run counter (unique per power cycle)"
+        },
+        "manual_expect": {
+          "enum": [
+            "ACK",
+            "NAK_LENGTH",
+            "NAK_CHECKSUM",
+            "NONE",
+            "UNKNOWN"
+          ]
+        },
+        "manual_len": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "manual_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "n",
+        "ev",
+        "t_us",
+        "fw",
+        "git",
+        "flags",
+        "profile",
+        "board",
+        "if",
+        "rate",
+        "interval_ms",
+        "reply_timeout_ms",
+        "t_hb_ms",
+        "seed",
+        "prng",
+        "policy",
+        "mode",
+        "adaptive",
+        "duration_s",
+        "fault_build"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "manual"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "seed": {
+                "const": 0
+              }
+            },
+            "required": [
+              "manual_id",
+              "manual_expect",
+              "manual_len",
+              "manual_count"
+            ]
+          },
+          "else": {
+            "properties": {
+              "seed": {
+                "minimum": 1
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "manual_id"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "tx": {
+      "type": "object",
+      "properties": {
+        "n": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "strictly increasing event counter"
+        },
+        "t_us": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "controller monotonic time, microseconds"
+        },
+        "host_t": {
+          "type": "number",
+          "description": "host wall-clock receive time added by tools/logger.py (never controller time)"
+        },
+        "ev": {
+          "const": "tx"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "wire_seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "idx": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cls": {
+          "enum": [
+            "VALID",
+            "EMPTY",
+            "MAX_LEN",
+            "OVERLENGTH",
+            "BAD_CHECKSUM",
+            "TRUNCATED",
+            "RANDOM",
+            "BAD_HEADER",
+            "BAD_LEN",
+            "SEQ_JUMP",
+            "MANUAL"
+          ]
+        },
+        "phase": {
+          "enum": [
+            "BASELINE",
+            "BOUNDARY",
+            "OVERLENGTH",
+            "CHECKSUM",
+            "MALFORMED",
+            "RANDOM",
+            "FREEFORM",
+            "DONE",
+            "MANUAL"
+          ]
+        },
+        "expect": {
+          "enum": [
+            "ACK",
+            "NAK_LENGTH",
+            "NAK_CHECKSUM",
+            "NONE",
+            "UNKNOWN"
+          ]
+        },
+        "len_tx": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "len_full": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "bytes": {
+          "type": "string",
+          "pattern": "^([0-9A-Fa-f]{2})*$"
+        },
+        "prng_before": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "prng_after": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "mutation": {
+          "type": "object"
+        },
+        "manual": {
+          "type": "boolean",
+          "description": "operator TX frame; cls/phase are MANUAL"
+        }
+      },
+      "required": [
+        "n",
+        "ev",
+        "seq",
+        "idx",
+        "cls",
+        "phase",
+        "expect",
+        "len_tx",
+        "bytes",
+        "prng_before",
+        "prng_after"
+      ],
+      "additionalProperties": false
+    },
+    "rx": {
+      "type": "object",
+      "properties": {
+        "n": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "strictly increasing event counter"
+        },
+        "t_us": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "controller monotonic time, microseconds"
+        },
+        "host_t": {
+          "type": "number",
+          "description": "host wall-clock receive time added by tools/logger.py (never controller time)"
+        },
+        "ev": {
+          "const": "rx"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "status": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "lat_us": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "match": {
+          "enum": [
+            "MATCHED",
+            "LATE",
+            "DUPLICATE",
+            "UNSOLICITED",
+            "MALFORMED",
+            "NO_REPLY"
+          ]
+        },
+        "bytes": {
+          "type": "string",
+          "pattern": "^([0-9A-Fa-f]{2})*$"
+        }
+      },
+      "required": [
+        "n",
+        "ev",
+        "seq",
+        "status",
+        "lat_us",
+        "match"
+      ],
+      "additionalProperties": false
+    },
+    "outcome": {
+      "type": "object",
+      "properties": {
+        "n": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "strictly increasing event counter"
+        },
+        "t_us": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "controller monotonic time, microseconds"
+        },
+        "host_t": {
+          "type": "number",
+          "description": "host wall-clock receive time added by tools/logger.py (never controller time)"
+        },
+        "ev": {
+          "const": "outcome"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "outcome": {
+          "enum": [
+            "CONFORMS",
+            "EXPECTED_SILENCE",
+            "UNEXPECTED_REPLY",
+            "WRONG_STATUS",
+            "WRONG_SEQUENCE",
+            "SILENT_GAP",
+            "TRANSPORT_ERROR",
+            "HEARTBEAT_LOSS",
+            "RESET_DETECTED",
+            "LOGGER_INVALID",
+            "AMBIGUOUS"
+          ]
+        },
+        "reason": {
+          "enum": [
+            "SEQ_CONTAINS_SYNC"
+          ],
+          "description": "required when outcome is AMBIGUOUS: why the case is neither a DUT failure nor conformance (DL-C02.1)"
+        }
+      },
+      "required": [
+        "n",
+        "ev",
+        "seq",
+        "outcome"
+      ],
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "AMBIGUOUS"
+          }
+        },
+        "required": [
+          "outcome"
+        ]
+      },
+      "then": {
+        "required": [
+          "reason"
+        ]
+      },
+      "additionalProperties": false
+    },
+    "diag": {
+      "type": "object",
+      "properties": {
+        "n": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "strictly increasing event counter"
+        },
+        "t_us": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "controller monotonic time, microseconds"
+        },
+        "host_t": {
+          "type": "number",
+          "description": "host wall-clock receive time added by tools/logger.py (never controller time)"
+        },
+        "ev": {
+          "const": "diag"
+        },
+        "boot": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "flags": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "fcount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "fseq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        }
+      },
+      "required": [
+        "n",
+        "ev",
+        "boot",
+        "flags",
+        "fcount",
+        "fseq"
+      ],
+      "additionalProperties": false
+    },
+    "liveness_loss": {
+      "type": "object",
+      "properties": {
+        "n": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "strictly increasing event counter"
+        },
+        "t_us": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "controller monotonic time, microseconds"
+        },
+        "host_t": {
+          "type": "number",
+          "description": "host wall-clock receive time added by tools/logger.py (never controller time)"
+        },
+        "ev": {
+          "const": "liveness_loss"
+        },
+        "age_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "last_seqs": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "maxItems": 16
+        }
+      },
+      "required": [
+        "n",
+        "ev",
+        "age_ms",
+        "last_seqs"
+      ],
+      "additionalProperties": false
+    },
+    "recovery": {
+      "type": "object",
+      "properties": {
+        "n": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "strictly increasing event counter"
+        },
+        "t_us": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "controller monotonic time, microseconds"
+        },
+        "host_t": {
+          "type": "number",
+          "description": "host wall-clock receive time added by tools/logger.py (never controller time)"
+        },
+        "ev": {
+          "const": "recovery"
+        },
+        "ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "boot": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        }
+      },
+      "required": [
+        "n",
+        "ev",
+        "ms",
+        "boot"
+      ],
+      "additionalProperties": false
+    },
+    "replay": {
+      "type": "object",
+      "properties": {
+        "n": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "strictly increasing event counter"
+        },
+        "t_us": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "controller monotonic time, microseconds"
+        },
+        "host_t": {
+          "type": "number",
+          "description": "host wall-clock receive time added by tools/logger.py (never controller time)"
+        },
+        "ev": {
+          "const": "replay"
+        },
+        "mode": {
+          "enum": [
+            "cold",
+            "warm"
+          ]
+        },
+        "R": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "k": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "class": {
+          "enum": [
+            "DETERMINISTIC",
+            "INTERMITTENT",
+            "NOT_REPRODUCED"
+          ]
+        },
+        "rec": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "n",
+        "ev",
+        "mode",
+        "R",
+        "k",
+        "class",
+        "rec"
+      ],
+      "additionalProperties": false
+    },
+    "minimise": {
+      "type": "object",
+      "properties": {
+        "n": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "strictly increasing event counter"
+        },
+        "t_us": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "controller monotonic time, microseconds"
+        },
+        "host_t": {
+          "type": "number",
+          "description": "host wall-clock receive time added by tools/logger.py (never controller time)"
+        },
+        "ev": {
+          "const": "minimise"
+        },
+        "rec": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "orig": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "min": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "probes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "bytes": {
+          "type": "string",
+          "pattern": "^([0-9A-Fa-f]{2})*$"
+        }
+      },
+      "required": [
+        "n",
+        "ev",
+        "rec",
+        "orig",
+        "min",
+        "probes",
+        "bytes"
+      ],
+      "additionalProperties": false
+    },
+    "transport_error": {
+      "type": "object",
+      "properties": {
+        "n": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "strictly increasing event counter"
+        },
+        "t_us": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "controller monotonic time, microseconds"
+        },
+        "host_t": {
+          "type": "number",
+          "description": "host wall-clock receive time added by tools/logger.py (never controller time)"
+        },
+        "ev": {
+          "const": "transport_error"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "code": {
+          "type": [
+            "string",
+            "integer"
+          ]
+        },
+        "consecutive": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "n",
+        "ev",
+        "code"
+      ],
+      "additionalProperties": false
+    },
+    "cli_error": {
+      "type": "object",
+      "properties": {
+        "n": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "strictly increasing event counter"
+        },
+        "t_us": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "controller monotonic time, microseconds"
+        },
+        "host_t": {
+          "type": "number",
+          "description": "host wall-clock receive time added by tools/logger.py (never controller time)"
+        },
+        "ev": {
+          "const": "cli_error"
+        },
+        "msg": {
+          "type": "string"
+        },
+        "cmd": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "n",
+        "ev",
+        "msg"
+      ],
+      "additionalProperties": false
+    },
+    "run_end": {
+      "type": "object",
+      "properties": {
+        "n": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "strictly increasing event counter"
+        },
+        "t_us": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "controller monotonic time, microseconds"
+        },
+        "host_t": {
+          "type": "number",
+          "description": "host wall-clock receive time added by tools/logger.py (never controller time)"
+        },
+        "ev": {
+          "const": "run_end"
+        },
+        "packets": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "counts": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "CONFORMS",
+              "EXPECTED_SILENCE",
+              "UNEXPECTED_REPLY",
+              "WRONG_STATUS",
+              "WRONG_SEQUENCE",
+              "SILENT_GAP",
+              "TRANSPORT_ERROR",
+              "HEARTBEAT_LOSS",
+              "RESET_DETECTED",
+              "LOGGER_INVALID",
+              "AMBIGUOUS"
+            ]
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "per_class": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "VALID",
+              "EMPTY",
+              "MAX_LEN",
+              "OVERLENGTH",
+              "BAD_CHECKSUM",
+              "TRUNCATED",
+              "RANDOM",
+              "BAD_HEADER",
+              "BAD_LEN",
+              "SEQ_JUMP"
+            ]
+          },
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "verdict": {
+          "enum": [
+            "COMPLETED",
+            "EVENTS_FOUND",
+            "ABORTED_NO_DUT",
+            "ABORTED_DUT_DEAD"
+          ]
+        },
+        "log_overflow": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hb_overflow": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unconfirmed": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "manual TX frames with expect=UNKNOWN: no oracle verdict by design"
+        }
+      },
+      "required": [
+        "n",
+        "ev",
+        "packets",
+        "counts",
+        "per_class",
+        "verdict",
+        "log_overflow"
+      ],
+      "additionalProperties": false
+    },
+    "cli_resp": {
+      "type": "object",
+      "properties": {
+        "n": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "strictly increasing event counter"
+        },
+        "t_us": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "controller monotonic time, microseconds"
+        },
+        "host_t": {
+          "type": "number",
+          "description": "host wall-clock receive time added by tools/logger.py (never controller time)"
+        },
+        "ev": {
+          "const": "cli_resp"
+        },
+        "cmd": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "n",
+        "ev",
+        "cmd"
+      ],
+      "additionalProperties": true
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/definitions/run_start"
+    },
+    {
+      "$ref": "#/definitions/tx"
+    },
+    {
+      "$ref": "#/definitions/rx"
+    },
+    {
+      "$ref": "#/definitions/outcome"
+    },
+    {
+      "$ref": "#/definitions/diag"
+    },
+    {
+      "$ref": "#/definitions/liveness_loss"
+    },
+    {
+      "$ref": "#/definitions/recovery"
+    },
+    {
+      "$ref": "#/definitions/replay"
+    },
+    {
+      "$ref": "#/definitions/minimise"
+    },
+    {
+      "$ref": "#/definitions/transport_error"
+    },
+    {
+      "$ref": "#/definitions/cli_error"
+    },
+    {
+      "$ref": "#/definitions/cli_resp"
+    },
+    {
+      "$ref": "#/definitions/run_end"
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+{
+ "meta": {
+  "campaign": "CAMP-20261211T114824Z",
+  "utc": "2026-12-11T11:48:24.280501Z",
+  "host_git": "8e63bd6",
+  "swd_chipid": "0x421",
+  "esp32_port": "/dev/ttyUSB0",
+  "scale": 1.0,
+  "precondition_note": "Automated gate: SWD chip id read; wire continuity WIRE-01; heartbeat edges; per-protocol PREFLIGHT. No human photos/DMM record (user instruction: fully automated; see decision log)."
+ },
+ "total": 1690,
+ "totals": {
+  "PASS": 1623,
+  "REJECTED": 67
+ },
+ "per_protocol": {
+  "uart": {
+   "PASS": 576,
+   "REJECTED": 44
+  },
+  "spi": {
+   "PASS": 742,
+   "REJECTED": 18
+  },
+  "i2c": {},
+  "integration": {
+   "PASS": 305,
+   "REJECTED": 5
+  }
+ },
+ "runs": {
+  "uart": [
+   {
+    "run": "valid_a",
+    "mode": "valid_only",
+    "seed": 3235823838,
+    "duration_s": 10,
+    "completed": true,
+    "packets": 100,
+    "verdict": "COMPLETED",
+    "diag_boots": [
+     1
+    ],
+    "liveness_loss": 0,
+    "raw": "raw/uart_valid_a.jsonl"
+   },
+   {
+    "run": "fuzz_a",
+    "mode": "fuzz",
+    "seed": 3235825792,
+    "duration_s": 10,
+    "completed": true,
+    "packets": 100,
+    "verdict": "COMPLETED",
+    "diag_boots": [
+     1
+    ],
+    "liveness_loss": 0,
+    "raw": "raw/uart_fuzz_a.jsonl"
+   },
+   {
+    "run": "fuzz_b",
+    "mode": "fuzz",
+    "seed": 3235826769,
+    "duration_s": 10,
+    "completed": true,
+    "packets": 100,
+    "verdict": "COMPLETED",
+    "diag_boots": [
+     1
+    ],
+    "liveness_loss": 0,
+    "raw": "raw/uart_fuzz_b.jsonl"
+   },
+   {
+    "run": "fuzz_c",
+    "mode": "fuzz",
+    "seed": 3235827746,
+    "duration_s": 10,
+    "completed": true,
+    "packets": 100,
+    "verdict": "COMPLETED",
+    "diag_boots": [
+     1
+    ],
+    "liveness_loss": 0,
+    "raw": "raw/uart_fuzz_c.jsonl"
+   },
+   {
+    "run": "random_a",
+    "mode": "random_bytes",
+    "seed": 3235828723,
+    "duration_s": 6,
+    "completed": true,
+    "packets": 60,
+    "verdict": "COMPLETED",
+    "diag_boots": [
+     1
+    ],
+    "liveness_loss": 0,
+    "raw": "raw/uart_random_a.jsonl"
+   },
+   {
+    "run": "valid_b",
+    "mode": "valid_only",
+    "seed": 3235824815,
+    "duration_s": 6,
+    "completed": true,
+    "packets": 60,
+    "verdict": "COMPLETED",
+    "diag_boots": [
+     1
+    ],
+    "liveness_loss": 0,
+    "raw": "raw/uart_valid_b.jsonl"
+   },
+   {
+    "run": "repeat_fuzz_a",
+    "mode": "fuzz",
+    "seed": 3235825792,
+    "duration_s": 10,
+    "completed": true,
+    "packets": 100,
+    "verdict": "COMPLETED",
+    "diag_boots": [
+     1
+    ],
+    "liveness_loss": 0,
+    "raw": "raw/uart_repeat_fuzz_a.jsonl"
+   }
+  ],
+  "spi": [
+   {
+    "run": "valid_a",
+    "mode": "valid_only",
+    "seed": 3235823838,
+    "duration_s": 6,
+    "completed": true,
+    "packets": 120,
+    "verdict": "COMPLETED",
+    "diag_boots": [
+     1
+    ],
+    "liveness_loss": 0,
+    "raw": "raw/spi_valid_a.jsonl"
+   },
+   {
+    "run": "fuzz_a",
+    "mode": "fuzz",
+    "seed": 3235825792,
+    "duration_s": 6,
+    "completed": true,
+    "packets": 120,
+    "verdict": "COMPLETED",
+    "diag_boots": [
+     1
+    ],
+    "liveness_loss": 0,
+    "raw": "raw/spi_fuzz_a.jsonl"
+   },
+   {
+    "run": "fuzz_b",
+    "mode": "fuzz",
+    "seed": 3235826769,
+    "duration_s": 6,
+    "completed": true,
+    "packets": 120,
+    "verdict": "COMPLETED",
+    "diag_boots": [
+     1
+    ],
+    "liveness_loss": 0,
+    "raw": "raw/spi_fuzz_b.jsonl"
+   },
+   {
+    "run": "fuzz_c",
+    "mode": "fuzz",
+    "seed": 3235827746,
+    "duration_s": 6,
+    "completed": true,
+    "packets": 120,
+    "verdict": "COMPLETED",
+    "diag_boots": [
+     1
+    ],
+    "liveness_loss": 0,
+    "raw": "raw/spi_fuzz_c.jsonl"
+   },
+   {
+    "run": "random_a",
+    "mode": "random_bytes",
+    "seed": 3235828723,
+    "duration_s": 4,
+    "completed": true,
+    "packets": 80,
+    "verdict": "COMPLETED",
+    "diag_boots": [
+     1
+    ],
+    "liveness_loss": 0,
+    "raw": "raw/spi_random_a.jsonl"
+   },
+   {
+    "run": "valid_b",
+    "mode": "valid_only",
+    "seed": 3235824815,
+    "duration_s": 4,
+    "completed": true,
+    "packets": 80,
+    "verdict": "COMPLETED",
+    "diag_boots": [
+     1
+    ],
+    "liveness_loss": 0,
+    "raw": "raw/spi_valid_b.jsonl"
+   },
+   {
+    "run": "repeat_fuzz_a",
+    "mode": "fuzz",
+    "seed": 3235825792,
+    "duration_s": 6,
+    "completed": true,
+    "packets": 120,
+    "verdict": "COMPLETED",
+    "diag_boots": [
+     1
+    ],
+    "liveness_loss": 0,
+    "raw": "raw/spi_repeat_fuzz_a.jsonl"
+   }
+  ],
+  "i2c": [
+   {
+    "run": "preflight",
+    "status": "BLOCKED_BY_HARDWARE",
+    "preflight": {
+     "n": 3,
+     "t_us": 3848106,
+     "ev": "cli_resp",
+     "cmd": "PREFLIGHT",
+     "ok": false,
+     "if": "i2c",
+     "begin": "ok",
+     "send_diag": "bus_error"
+    }
+   }
+  ],
+  "integration": [
+   {
+    "run": "int_uart_a",
+    "protocol": "uart",
+    "mode": "fuzz",
+    "seed": 3235830001,
+    "completed": true,
+    "packets": 60,
+    "diag_boots": [
+     1
+    ]
+   },
+   {
+    "run": "int_spi_a",
+    "protocol": "spi",
+    "mode": "fuzz",
+    "seed": 3235830002,
+    "completed": true,
+    "packets": 60,
+    "diag_boots": [
+     1
+    ]
+   },
+   {
+    "run": "int_uart_b",
+    "protocol": "uart",
+    "mode": "fuzz",
+    "seed": 3235830003,
+    "completed": true,
+    "packets": 60,
+    "diag_boots": [
+     1
+    ]
+   },
+   {
+    "run": "int_spi_b",
+    "protocol": "spi",
+    "mode": "fuzz",
+    "seed": 3235830004,
+    "completed": true,
+    "packets": 60,
+    "diag_boots": [
+     1
+    ]
+   },
+   {
+    "run": "int_uart_c",
+    "protocol": "uart",
+    "mode": "valid_only",
+    "seed": 3235830005,
+    "completed": true,
+    "packets": 30,
+    "diag_boots": [
+     1
+    ]
+   },
+   {
+    "run": "int_spi_c",
+    "protocol": "spi",
+    "mode": "valid_only",
+    "seed": 3235830006,
+    "completed": true,
+    "packets": 40,
+    "diag_boots": [
+     1
+    ]
+   }
+  ]
+ }
+}

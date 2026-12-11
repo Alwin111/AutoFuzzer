@@ -1,0 +1,17 @@
+# EV-01 seeded-fault sensitivity (spec 12.2): per cell, fault 1..5, seeds k=0..29 + default seed, Standard 60 s, policy continue,
+# DIAG every 50 frames (DIAGPOLL on). Replay (R=5 cold/warm) and ddmin are triggered by the controller firmware on recorded events.
+# Budget quoted by the spec: Stage 1 ~6 h, Stage 2 ~9 h. Not run yet.
+plan_id: ev01
+experiment_id: EV-01
+description: "EV-01 seeded-fault sensitivity, 30 seeds x faults 1-5 x cells"
+stage: [1, 2]
+cells: [U1, U2, S1, S2, S3]
+faults: [1, 2, 3, 4, 5]
+seeds: {count: 30, base: 0xC0DEC0DE, step: 977, include_default: true, default_seed: 0xC0DEC0DE}
+baselines:
+  - {label: B2, mode: fuzz, adaptive: 0}
+run: {duration_s: 60, policy: continue, diagpoll: 1}
+pre_steps: [DUTRST, WIRING_CHECK]
+randomise: true
+order_seed: 2
+analyzer_capture: {k_list: [0], note: "analyzer capture on seed k=0 of every cell x fault"}

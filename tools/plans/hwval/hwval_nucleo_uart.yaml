@@ -1,0 +1,22 @@
+# Hardware validation plan: UART against a NUCLEO-F446RE (lead-stated, UNVERIFIED until U-06 closes; tools/hw_validate.py --target nucleo). UART USART3 9600 8N1 (ESP32 GPIO17->PC11, GPIO16<-PC10).
+# Every run transmits to the Nucleo, so each is behind the human-confirmation gate (docs/hardware/validation_procedure.md).
+# Seeds follow run_matrix.seed_value(0xC0DEC0DE, 977, k). F0 = no seeded fault. Nothing here is a result. 3.3 V both sides; DUT firmware per DL-NUC01.
+# Category coverage is defined in tools/hw_validate.py CATEGORIES; categories with no CLI path are reported as firmware CLI gaps, never skipped.
+plan_id: hwval_nucleo_uart
+protocol: uart
+board: nucleo
+profile: nucleo_uart_9600
+interface: uart
+rate: 9600
+interval_ms: 100
+min_valid_exchanges: 100        # spec ST1-U-01 / HW-04: 100 valid exchanges, no loss
+min_trials_per_category: 5      # working value (not from the spec): fewer confirmed trials => category state INSUFFICIENT
+runs:
+  - {id: valid_a, mode: valid_only, seed: 3235823838, duration_s: 120}
+  - {id: valid_b, mode: valid_only, seed: 3235824815, duration_s: 120}
+  - {id: fuzz_a, mode: fuzz, seed: 3235825792, duration_s: 120}
+  - {id: fuzz_b, mode: fuzz, seed: 3235826769, duration_s: 120}
+  - {id: fuzz_c, mode: fuzz, seed: 3235827746, duration_s: 120}
+  - {id: random_bytes_a, mode: random_bytes, seed: 3235828723, duration_s: 60}
+  - {id: repeat_a, mode: fuzz, seed: 3235829700, duration_s: 60}
+  - {id: repeat_b, mode: fuzz, seed: 3235829700, duration_s: 60}

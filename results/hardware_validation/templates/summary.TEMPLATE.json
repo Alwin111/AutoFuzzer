@@ -1,0 +1,11 @@
+{
+  "_TEMPLATE": "NOT DATA. Shape of <UTC>_<proto>_summary.json written by tools/hw_validate.py. Every value below is a placeholder.",
+  "schema": "hw_validate_summary/1",
+  "protocol": "uart | i2c | spi",
+  "sim": false,
+  "status": "one of: HARDWARE VERIFIED, COMMUNICATION VERIFIED, FUNCTIONAL TESTING COMPLETED, PARTIALLY VALIDATED, BLOCKED BY HARDWARE, BLOCKED BY FIRMWARE",
+  "levels": {"CONFIG_VERIFIED": {"state": "NOT_TESTED", "why": ""}, "ELECTRICAL_MEASURED": {"state": "NOT_TESTED", "why": ""},
+             "COMMUNICATION_VERIFIED": {"state": "NOT_TESTED", "why": ""}, "FUNCTIONAL_VERIFIED": {"state": "NOT_TESTED", "why": ""}},
+  "run_ids": [],
+  "result_counts": {"PASS": 0, "REJECTED": 0, "TIMEOUT": 0, "COMMUNICATION_ERROR": 0, "TARGET_RESET": 0, "TARGET_HANG": 0, "UNEXPECTED_RESPONSE": 0, "UNCONFIRMED": 0}
+}

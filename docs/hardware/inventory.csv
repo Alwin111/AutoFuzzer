@@ -1,0 +1,24 @@
+item_id,category,item,exact_model_or_marking,quantity,availability,identity_status,source_of_fact,evidence_path,photo_front,photo_back,operator,utc_timestamp,related_register_item,notes
+INV-01,controller,ESP32 DevKit (controller),UNKNOWN,UNKNOWN,AVAILABLE (connected),module UNKNOWN (WROOM-32 vs other not shown),host udevadm on /dev/ttyUSB0 and builder statement,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,U-05,"Host sees Silicon Labs CP2102 USB-UART bridge (VID 10c4 PID ea60) which is NOT proof of board model; exact module UNKNOWN until photo + esptool chip_id/flash_id"
+INV-02,controller,ESP32 module marking (shield print),UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,none,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,U-05,Needs photo of shield marking (WROOM vs WROVER)
+INV-03,controller,DevKit revision / silkscreen / on-board LED on GPIO2,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,none,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,U-05,
+INV-04,dut,Arduino Uno R3,UNKNOWN,UNKNOWN,REQUIRED - availability UNKNOWN,UNKNOWN (R3 vs R4 vs clone),builder (spec Appendix A: Uno R3 is first DUT),UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,U-20,If no R3 exists: stop and ask (NC-02); Nano is not a silent substitute
+INV-05,dut,Arduino Uno MCU marking and USB-serial chip,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,none,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,U-20,ATmega328P expected; ATmega16U2 or CH340 expected - not verified
+INV-06,dut,STM32 Nucleo,UNKNOWN,UNKNOWN,AVAILABLE,model UNKNOWN (NUCLEO-F446RE NOT confirmed),builder (spec Appendix A / NC-01),UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,U-06;U-07;NC-01,"SKU, MCU marking, board revision, ST-LINK state all UNKNOWN"
+INV-07,dut,Nucleo MCU marking and board revision sticker,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,none,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,NC-01,
+INV-08,instrument,Logic analyzer (8 channels advertised),UNKNOWN,UNKNOWN,AVAILABLE,model UNKNOWN,builder (8 ch / advertised 24 MHz),UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,U-01,"Advertised 24 MHz is NOT a verified sample rate; input voltage tolerance, threshold, USB isolation UNKNOWN; 5 V taps forbidden until confirmed"
+INV-09,instrument,Digital multimeter,UNKNOWN,UNKNOWN,AVAILABLE (builder),model UNKNOWN,builder (spec Appendix A: DMM available),UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,U-02,Sanity check (3V3 reading photo) still required
+INV-10,instrument,Oscilloscope,UNKNOWN,UNKNOWN,UNCONFIRMED,UNKNOWN,builder (spec Appendix A: availability unconfirmed),UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,-,Not assumed; rise-time/SPI above f_s/4 claims need one
+INV-11,ui,Buzzer,UNKNOWN,UNKNOWN,UNKNOWN,type UNKNOWN (active/passive/piezo/magnetic),builder (spec: type unknown),UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,U-03,Firmware default AF_BUZZER=NONE; leave disconnected
+INV-12,ui,OLED 0.96in SSD1306 I2C,UNKNOWN,UNKNOWN,UNKNOWN,address 0x3C/0x3D UNKNOWN,none,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,U-12,
+INV-13,ui,Tactile buttons x4,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,none,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,-,
+INV-14,ui,LEDs red/green/blue,UNKNOWN,UNKNOWN,UNKNOWN,Vf UNKNOWN,none,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,U-18,
+INV-15,passive,Resistors (1k 2k 10k 4.7k 100 220 values and tolerance),UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,none,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,-,Measure each value with DMM before use in dividers
+INV-16,interface,3.3 V to 5 V unidirectional buffer (e.g. 74AHCT125 class),UNKNOWN,UNKNOWN,UNKNOWN,part UNKNOWN,none,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,NC-03;U-18,Required for Uno UART TX path (NC-03); if absent Stage 1 UART TX is BLOCKED
+INV-17,interface,4-channel BSS138 bidirectional level-shifter module (I2C only),UNKNOWN,UNKNOWN,UNKNOWN,pinout/pull-ups UNKNOWN,none,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,U-17,Reserve for I2C only (NC-03)
+INV-18,interface,Reset FET (BSS138 or 2N7002; not 2N7000),UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,none,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,NC-10,
+INV-19,power,Regulated USB supplies / ports and cables (controller and DUT each own),UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,none,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,-,Second PC USB port or powered hub needed
+INV-20,dut,Second ESP32 (optional DUT),UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,none,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,U-04,
+INV-21,dut,Arduino Nano (optional),UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,none,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,U-13,Not interchangeable with Uno
+INV-22,power,TP4056 module with protection ICs / LiPo / boost (optional battery),UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,none,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,U-15,Optional; excluded from the validation critical path (NC-14)
+INV-23,misc,Breadboard/perf board / jumper wires / headers (1x12 female target, 1x8 male LA),UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,none,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,-,

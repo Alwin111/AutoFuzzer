@@ -1,0 +1,9 @@
+{
+ "campaign": "CAMP-I2C-20261211T145416Z",
+ "utc": "2026-12-11T14:54:16.494271Z",
+ "host_git": "8e63bd6",
+ "swd_chipid": "0x421",
+ "esp32_port": "/dev/ttyUSB0",
+ "scale": 1.0,
+ "precondition_note": "Automated gate: SWD chip id read; wire continuity WIRE-01; heartbeat edges; per-protocol PREFLIGHT. No human photos/DMM record (user instruction: fully automated; see decision log)."
+}

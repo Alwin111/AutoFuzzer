@@ -1,0 +1,253 @@
+Processing nucleo_uart (platform: ststm32@19.7.1; framework: arduino; board: nucleo_f446re)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+inject_version: WARNING: no git hash available; using 'nogit' (not acceptable for measurement builds)
+inject_version: AF_FW_VERSION=0.1.0-dev AF_GIT_HASH=nogit
+CONFIGURATION: https://docs.platformio.org/page/boards/ststm32/nucleo_f446re.html
+PLATFORM: ST STM32 (19.7.1) > ST Nucleo F446RE
+HARDWARE: STM32F446RET6 180MHz, 128KB RAM, 512KB Flash
+DEBUG: Current (stlink) On-board (stlink) External (blackmagic, cmsis-dap, jlink)
+PACKAGES: 
+ - framework-arduinoststm32 @ 4.21200.0 (2.12.0) 
+ - framework-cmsis @ 2.60300.0 (6.3.0) 
+ - framework-cmsis-dsp @ 1.16.2 
+ - toolchain-gccarmnoneeabi @ 1.120301.0 (12.3.1)
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 14 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- SPI @ 1.1.0
+|-- Wire @ 1.0.0
+Building in release mode
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/FrameworkArduinoVariant/PeripheralPins.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/FrameworkArduinoVariant/generic_clock.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/FrameworkArduinoVariant/variant_NUCLEO_F446RE.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/FrameworkArduinoVariant/variant_generic.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_adc.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_adc_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_can.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_ccb.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_cec.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_comp.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_comp_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_cordic.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_cortex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_crc.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_crc_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_cryp.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_cryp_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_dac.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_dac_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_dcache.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_dcmi.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_dcmi_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_dfsdm.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_dfsdm_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_dma.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_dma2d.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_dma_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_dsi.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_dts.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_eth.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_eth_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_exti.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_fdcan.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_firewall.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_flash.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_flash_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_flash_ramfunc.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_fmac.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_fmpi2c.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_fmpi2c_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_fmpsmbus.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_fmpsmbus_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_gfxmmu.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_gfxtim.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_gpio.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_gpio_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_gpu2d.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_gtzc.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_hash.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_hash_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_hcd.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_hrtim.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_hsem.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_i2c.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_i2c_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_i2s.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_i2s_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_i3c.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_icache.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_ipcc.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_irda.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_iwdg.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_jpeg.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_lcd.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_lpawur.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_lptim.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_ltdc.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_ltdc_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_mdf.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_mdios.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_mdma.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_mmc.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_mmc_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_mrsubg.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_mrsubg_timer.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_nand.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_nor.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_opamp.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_opamp_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_ospi.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_otfdec.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_pccard.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_pcd.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_pcd_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_pka.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_pssi.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_pwr.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_pwr_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_qspi.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_radio.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_radio_timer.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_ramcfg.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_ramecc.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_rcc.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_rcc_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_rng.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_rng_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_rtc.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_rtc_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_sai.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_sai_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_sd.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_sd_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_sdadc.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_sdio.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_sdram.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_smartcard.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_smartcard_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_smbus.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_smbus_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_spdifrx.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_spi.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_spi_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_sram.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_subghz.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_swpmi.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_tim.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_tim_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_tsc.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_uart.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_uart_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_usart.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_usart_ex.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_wwdg.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HAL/stm32yyxx_hal_xspi.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/HardwareTimer.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_adc.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_bdma.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_comp.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_cordic.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_crc.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_crs.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_dac.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_delayblock.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_dlyb.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_dma.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_dma2d.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_exti.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_fmac.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_fmc.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_fmpi2c.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_fsmc.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_gpio.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_hrtim.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_i2c.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_i3c.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_icache.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_lcsc.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_lpgpio.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_lptim.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_lpuart.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_mdma.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_opamp.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_pka.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_pwr.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_rcc.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_rng.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_rtc.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_sdmmc.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_spi.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_swpmi.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_system.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_tim.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_ucpd.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_usart.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_usb.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/LL/stm32yyxx_ll_utils.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/new.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/stm32/PortNames.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/stm32/analog.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/stm32/bootloader.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/stm32/clock.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/stm32/core_callback.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/stm32/dwt.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/stm32/hw_config.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/stm32/interrupt.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/stm32/otp.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/stm32/pinmap.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/stm32/stm32_def.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/stm32/system_stm32yyxx.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/stm32/timer.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/stm32/uart.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/SrcWrapper/src/syscalls.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/src/main.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/lib860/SPI/SPI.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/lib860/SPI/utility/spi_com.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/lib057/Wire/Wire.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/lib057/Wire/utility/twi.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/FrameworkArduino/HardwareSerial.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/FrameworkArduino/IPAddress.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/FrameworkArduino/Print.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/FrameworkArduino/RingBuffer.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/FrameworkArduino/Stream.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/FrameworkArduino/Tone.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/FrameworkArduino/WInterrupts.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/FrameworkArduino/WMath.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/FrameworkArduino/WSerial.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/FrameworkArduino/WString.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/FrameworkArduino/abi.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/FrameworkArduino/avr/dtostrf.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/FrameworkArduino/board.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/FrameworkArduino/core_debug.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/FrameworkArduino/hooks.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/FrameworkArduino/itoa.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/FrameworkArduino/main.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/FrameworkArduino/pins_arduino.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/FrameworkArduino/stm32/startup_stm32yyxx.S.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/FrameworkArduino/wiring_analog.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/FrameworkArduino/wiring_digital.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/FrameworkArduino/wiring_pulse.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/FrameworkArduino/wiring_shift.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/FrameworkArduino/wiring_time.c.o
+Archiving /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/lib860/libSPI.a
+Indexing /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/lib860/libSPI.a
+Archiving /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/lib057/libWire.a
+Indexing /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/lib057/libWire.a
+Archiving /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/libFrameworkArduino.a
+Indexing /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/libFrameworkArduino.a
+Linking /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/firmware.elf
+Checking size /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [          ]   0.9% (used 1128 bytes from 131072 bytes)
+Flash: [          ]   2.3% (used 12092 bytes from 524288 bytes)
+Building /tmp/claude-1000/s/399492500554/scratchpad/stub/build2/nucleo_uart/firmware.bin
+========================= [SUCCESS] Took 3.25 seconds =========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+nucleo_uart    SUCCESS   00:00:03.250
+========================= 1 succeeded in 00:00:03.250 =========================

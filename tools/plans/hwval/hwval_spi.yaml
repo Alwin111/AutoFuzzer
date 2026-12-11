@@ -1,0 +1,23 @@
+# Hardware validation plan: SPI against an Arduino Uno R3 (tools/hw_validate.py). SPI mode 0, 1 MHz, ESP32 master, Uno slave on D10-D13 (EXTENSION DL-SPI01); W then R transactions (19.4).
+# Every run transmits to the Uno, so each is behind the human-confirmation gate (docs/hardware/validation_procedure.md).
+# Seeds follow run_matrix.seed_value(0xC0DEC0DE, 977, k). F0 = no seeded fault. Nothing here is a result.
+# Category coverage (which lead categories the CURRENT controller CLI can express) is defined in tools/hw_validate.py CATEGORIES;
+# categories with no CLI path are reported as firmware CLI gaps, never silently skipped.
+plan_id: hwval_spi
+protocol: spi
+board: uno
+profile: uno_spi
+interface: spi
+rate: 1000000
+interval_ms: 50
+min_valid_exchanges: 100        # spec ST1-U-01 / HW-04: 100 valid exchanges, no loss
+min_trials_per_category: 5      # working value (not from the spec): fewer confirmed trials => category state INSUFFICIENT
+runs:
+  - {id: valid_a, mode: valid_only, seed: 3235823838, duration_s: 120}
+  - {id: valid_b, mode: valid_only, seed: 3235824815, duration_s: 120}
+  - {id: fuzz_a, mode: fuzz, seed: 3235825792, duration_s: 120}
+  - {id: fuzz_b, mode: fuzz, seed: 3235826769, duration_s: 120}
+  - {id: fuzz_c, mode: fuzz, seed: 3235827746, duration_s: 120}
+  - {id: random_bytes_a, mode: random_bytes, seed: 3235828723, duration_s: 60}
+  - {id: repeat_a, mode: fuzz, seed: 3235829700, duration_s: 60}
+  - {id: repeat_b, mode: fuzz, seed: 3235829700, duration_s: 60}

@@ -1,0 +1,12 @@
+# Issues found during bring-up and the campaign (hardware-observed)
+
+| ID | Layer | Symptom (measured) | Root cause | Status |
+|---|---|---|---|---|
+| HW-W1 | wiring | SPI/UART preflights failed; wire continuity check (tools/wire_check.py, results/test_evidence/WIRE-01) | SPI wires on the neighbouring SPI pins (MOSI<->CS, SCK<->MISO), UART RX on PC11, UART TX unconnected | Fixed by user; re-check PASS for all SPI and UART wires |
+| HW-W2 | wiring | I2C: GPIO21/GPIO22 swapped relative to the F446 I2C1 pins | F446 I2C1 is SCL=PB8, SDA=PB9 | SDA now correct (re-checked) |
+| HW-I2C | electrical | PB8 (SCL) reads LOW with the Nucleo held in reset and GPIO22 released with its internal pull-up; GPIO22 drives high/low normally; I2C1 reports BUSY; PREFLIGHT i2c = bus_error | A load on the ESP32 GPIO22 pin (suspected onboard LED/other) stronger than the 45 kOhm internal pull-up; no effective external SCL pull-up | **OPEN - needs 4.7 kOhm (or 2.2 kOhm) SCL->3V3 pull-up or a different ESP32 pin. I2C tests BLOCKED BY HARDWARE.** |
+| SW-1 | ESP32 controller | HEARTBEAT_LOSS reported ~30% of packets, liveness age 1271310319 ms | `now - last_edge` in unsigned arithmetic: the ISR timestamps an edge after the runner sampled `now`, so the difference wrapped to ~2^64 (DBG-002) | Fixed (`heartbeat_age_us`) + regression test |
+| SW-2 | Profile selection | UART DIAG timeouts | `BOARD nucleo`+`PROTO uart` selects `nucleo_uart` = 115200 baud; Nucleo DUT is 9600 (NC-04) | Worked around: campaign uses `nucleo_uart_9600` (as the repo's own hwval plan does). Default profile table left unchanged (open: make default match) |
+| SW-3 | Nucleo clock | Heartbeat period 97.5 ms instead of 100 ms; USART3 ~9840 baud vs 9600 | PLL fed from HSI (+2.56% on this board) | Fixed: HSE bypass (ST-LINK MCO) with HSI fallback (`clock.cpp`); heartbeat now 99.991-100.001 ms |
+| SW-4 | DUT parser (UART) | 6/10 frames silently dropped although the RX ring held the correct bytes; Nucleo parser timeouts == frames | `micros()` read with interrupts masked can return a value ~1 ms stale at SysTick rollover; unsigned `now - last` wrapped to ~4e9 > 30 ms inter-byte timeout, aborting the frame (DBG-003) | Fixed: `af_dut::elapsed_us()` (backwards step = 0), `micros()` sampled outside IRQ-off section; regression test |
+| SW-5 | DUT SPI model | 22/200 SILENT_GAP | Same pattern in staged-reply stale expiry | Fixed (signed compare); same seed: 22 -> 0 silent gaps |

@@ -1,29 +1,22 @@
-research_validation/paper/submitted_paper.pdf
-research_validation/paper/submitted_paper.txt
-/firmware/esp32/.pio/
-/.venv-pio/
-firmware/stm32/.venv-pio/
-ssi_diagnostics/test_emg/
-ssi_diagnostics/test_emg/
-firmware/stm32/src/main.cpp
-firmware/stm32/platformio.ini
-/.venv/
+# build artifacts
+.pio/
+.venv/
 .venv-pio/
-.vscode/
-.freebuff/
-firmware/esp32/.venv/
-# PlatformIO build artifacts
-firmware/esp32/.pio/
-firmware/nano/.pio/
-firmware/stm32/.pio/
-# Build output
-firmware/esp32/build/
-firmware/nano/build/
-# Test/report binary artifacts
-reports/**/packet.bin
-tests/__pycache__/
-tools/**/__pycache__/
-
-# Python cache (unchecked in, auto-generated)
+**/build/
 **/__pycache__/
 *.pyc
+.pytest_cache/
+.vscode/
+.freebuff/
+
+# local-only: superseded material kept on disk, not published
+legacy/
+AutoFuzzer_Handover_Package/
+data/
+# campaign directories that hold no valid results (wiring checks, blocked I2C runs, smoke test); referenced as excluded in reports/final
+reports/campaigns/CAMP-UARTCHK-*/
+reports/campaigns/CAMP-SPICHK-*/
+reports/campaigns/CAMP-I2C-20261211T122001Z/
+reports/campaigns/CAMP-I2C-20261211T125243Z/
+reports/campaigns/SMOKE-UART-01/
+reports/LATEST

@@ -1,0 +1,133 @@
+{
+ "meta": {
+  "campaign": "CAMP-INT-20261211T150244Z",
+  "utc": "2026-12-11T15:02:44.921265Z",
+  "host_git": "8e63bd6",
+  "swd_chipid": "0x421",
+  "esp32_port": "/dev/ttyUSB0",
+  "scale": 1.0,
+  "precondition_note": "Automated gate: SWD chip id read; wire continuity WIRE-01; heartbeat edges; per-protocol PREFLIGHT. No human photos/DMM record (user instruction: fully automated; see decision log)."
+ },
+ "total": 510,
+ "totals": {
+  "TIMEOUT": 205,
+  "REJECTED": 11,
+  "PASS": 294
+ },
+ "per_protocol": {
+  "integration": {
+   "TIMEOUT": 205,
+   "REJECTED": 11,
+   "PASS": 294
+  }
+ },
+ "runs": {
+  "integration": [
+   {
+    "run": "int_uart_a",
+    "protocol": "uart",
+    "mode": "fuzz",
+    "seed": 3235830001,
+    "completed": true,
+    "packets": 60,
+    "diag_boots": []
+   },
+   {
+    "run": "int_spi_a",
+    "protocol": "spi",
+    "mode": "fuzz",
+    "seed": 3235830002,
+    "completed": false,
+    "packets": 0,
+    "diag_boots": []
+   },
+   {
+    "run": "int_uart_b",
+    "protocol": "uart",
+    "mode": "fuzz",
+    "seed": 3235830003,
+    "completed": true,
+    "packets": 60,
+    "diag_boots": []
+   },
+   {
+    "run": "int_spi_b",
+    "protocol": "spi",
+    "mode": "fuzz",
+    "seed": 3235830004,
+    "completed": false,
+    "packets": 0,
+    "diag_boots": []
+   },
+   {
+    "run": "int_uart_c",
+    "protocol": "uart",
+    "mode": "valid_only",
+    "seed": 3235830005,
+    "completed": true,
+    "packets": 30,
+    "diag_boots": []
+   },
+   {
+    "run": "int_spi_c",
+    "protocol": "spi",
+    "mode": "valid_only",
+    "seed": 3235830006,
+    "completed": false,
+    "packets": 0,
+    "diag_boots": []
+   },
+   {
+    "run": "int_i2c_a",
+    "protocol": "i2c",
+    "mode": "fuzz",
+    "seed": 3235830007,
+    "completed": true,
+    "packets": 120,
+    "diag_boots": [
+     1
+    ]
+   },
+   {
+    "run": "int_i2c_b",
+    "protocol": "i2c",
+    "mode": "fuzz",
+    "seed": 3235830008,
+    "completed": true,
+    "packets": 120,
+    "diag_boots": [
+     1
+    ]
+   },
+   {
+    "run": "int_uart_d",
+    "protocol": "uart",
+    "mode": "fuzz",
+    "seed": 3235830009,
+    "completed": true,
+    "packets": 60,
+    "diag_boots": []
+   },
+   {
+    "run": "int_spi_d",
+    "protocol": "spi",
+    "mode": "fuzz",
+    "seed": 3235830010,
+    "completed": false,
+    "packets": 0,
+    "diag_boots": []
+   },
+   {
+    "run": "int_i2c_c",
+    "protocol": "i2c",
+    "mode": "valid_only",
+    "seed": 3235830011,
+    "completed": true,
+    "packets": 60,
+    "diag_boots": [
+     1
+    ]
+   }
+  ]
+ }
+}

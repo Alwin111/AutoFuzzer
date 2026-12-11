@@ -1,104 +1,39 @@
-#pragma once
+// core/campaign.h -- phase schedule, weighted class selection, optional adaptive layer (spec 9.6.1, 9.6.6, 19.9).
+#ifndef AF_CORE_CAMPAIGN_H
+#define AF_CORE_CAMPAIGN_H
 #include "types.h"
 
-// ============================================
-// Campaign Manager
-//
-// Controls the lifecycle of a test campaign:
-//   IDLE → PREPARING → RUNNING → PAUSED/COMPLETE
-//
-// Manages test phases within a campaign:
-//   BASELINE → BOUNDARY → OVERLENGTH → CHECKSUM → MALFORMED → RANDOM → FREEFORM
-//
-// Each phase maps to specific mutation distributions
-// that prioritize high-value test cases early.
-// ============================================
+#ifndef AF_ADAPTIVE
+#define AF_ADAPTIVE 0           // static baseline by default (spec 21: "static baseline default")
+#endif
 
-void campaign_init(void);
+static const uint32_t AF_PHASE_WINDOW_MS = 5000;     // BASELINE..RANDOM windows; FREEFORM from 30000 ms
+static const uint8_t  AF_ADAPTIVE_WMAX_FACTOR = 4;
+static const uint8_t  AF_ADAPTIVE_EPS_PERCENT = 10;
 
-// Start a new campaign with given protocol and profile
-void campaign_start(ProtocolMode protocol, TestProfile profile, uint32_t customDurationMs);
+// Seeds the PRNG (xorshift32). seed==0 is REJECTED (returns false, nothing started) per spec 19.2.
+bool     campaign_start(uint32_t seed, uint32_t duration_ms);
+// duration_ms==0 means "unbounded" (never DONE). Elapsed time EXCLUDES paused intervals: the caller passes it in.
+Phase    campaign_phase(uint32_t elapsed_ms);             // uses duration given to campaign_start
+Phase    campaign_phase_d(uint32_t elapsed_ms, uint32_t duration_ms);   // pure; duration_ms==0 unbounded             // never returns an index outside tables
+// Returns MutClass::COUNT (sentinel; mutation_build fails closed) when ph is DONE/invalid. Draws from the PRNG.
+MutClass campaign_select(Phase ph);
+void     campaign_reward(MutClass c, Outcome o);          // no-op unless adaptive
+void     campaign_set_adaptive(bool on);
+bool     campaign_adaptive();
 
-// Stop the current campaign
-void campaign_stop(void);
+// Introspection for logging/tests (bounds-checked; ph==DONE -> zeros).
+uint8_t  campaign_base_weight(Phase ph, MutClass c);
+uint8_t  campaign_weight(MutClass c);                     // current (adaptive) weight for the active phase
+uint16_t campaign_weight_total(Phase ph);
 
-// Pause/resume toggle
-void campaign_toggle_pause(void);
+// Pause bookkeeping helper: elapsed = now - start - paused.
+struct CampaignClock { uint32_t start_ms, paused_total_ms, pause_begin_ms; bool paused; };
+void     clock_start(CampaignClock& c, uint32_t now_ms);
+void     clock_pause(CampaignClock& c, uint32_t now_ms);
+void     clock_resume(CampaignClock& c, uint32_t now_ms);
+uint32_t clock_elapsed_ms(const CampaignClock& c, uint32_t now_ms);
 
-// Call every loop iteration — updates elapsed time, phases
-void campaign_update(void);
-
-// Get current campaign state
-bool campaign_is_running(void);
-bool campaign_is_paused(void);
-bool campaign_is_complete(void);
-
-// Get current info
-ProtocolMode campaign_get_protocol(void);
-TestProfile campaign_get_profile(void);
-CampaignPhase campaign_get_phase(void);
-const char* campaign_get_phase_name(void);
-
-// Get elapsed time in ms
-uint32_t campaign_get_elapsed_ms(void);
-
-// Get total duration in ms
-uint32_t campaign_get_duration_ms(void);
-
-// Get progress as percentage (0-100)
-uint8_t campaign_get_progress_pct(void);
-
-// Select a mutation for the current phase
-// Returns a MutationType appropriate for the current campaign phase
-MutationType campaign_select_mutation(void);
-
-// Get campaign seed
-uint32_t campaign_get_seed(void);
-
-// Get current packet count
-uint32_t campaign_get_packet_count(void);
-
-// Increment packet count
-void campaign_increment_packet_count(void);
-
-// Record a response
-void campaign_record_ack(void);
-void campaign_record_nack(void);
-void campaign_record_no_response(void);
-void campaign_record_heartbeat_timeout(void);
-
-// Get accumulated stats
-const CampaignStats* campaign_get_stats(void);
-
-// ============================================
-// Adaptive Mutation Scheduler
-//
-// Tracks per-mutation statistics to dynamically
-// adjust selection probability. Mutations that
-// produce interesting behavior (NACKs, timeouts,
-// unique responses) get higher priority.
-//
-// Includes exploration to prevent starvation.
-// ============================================
-
-// Per-mutation statistics for adaptive scheduling
-struct MutationStats {
-  uint32_t executions;       // Total times selected
-  uint32_t acks;            // ACK responses received
-  uint32_t nacks;           // NACK responses received
-  uint32_t timeouts;        // No response / timeout
-  uint32_t heartbeatFails;  // Heartbeat failures after this mutation
-  uint32_t uniqueBehaviors; // Distinct response patterns seen
-};
-
-// Get stats for a specific mutation type
-const MutationStats* campaign_get_mutation_stats(MutationType mut);
-
-// Record that a mutation produced a specific response type
-void campaign_record_mutation_response(MutationType mut, bool ack, bool nack, bool timeout);
-
-// Record heartbeat failure for a mutation
-void campaign_record_mutation_heartbeat_fail(MutationType mut);
-
-// Get adaptive weight for a mutation (used for display/logging)
-uint32_t campaign_get_mutation_weight(MutationType mut);
+// Convenience for the main loop: select class, build the case, record prng_before as the PRE-SELECTION state.
+bool campaign_next_case(TestCase& tc, uint32_t idx, uint32_t elapsed_ms, uint16_t seq, const Profile& p);
+#endif

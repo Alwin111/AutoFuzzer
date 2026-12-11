@@ -1,0 +1,17 @@
+# EV-00 interface validation (spec 12.1). HW-01/02/04/06/07/10/11 are manual hardware tests and are NOT run by this tool; this plan
+# only produces the "3 x 60 s F0 runs" (VALID-only, then all classes). A cell may proceed to EV-01 only when its EV-00 passes.
+plan_id: ev00
+experiment_id: EV-00
+description: "EV-00 interface validation: 3 x 60 s F0 runs per cell, VALID-only then all classes"
+stage: [1, 2]
+cells: [U1, U2, S1, S1b, S2, S3]
+faults: [0]
+seeds: {k_list: [0, 1, 2], base: 0xC0DEC0DE, step: 977, include_default: false}
+baselines:
+  - {label: B0, mode: valid_only, adaptive: 0}
+  - {label: B2, mode: fuzz, adaptive: 0}
+run: {duration_s: 60, policy: continue, diagpoll: 1}
+pre_steps: [DUTRST, WIRING_CHECK]
+randomise: true
+order_seed: 1
+analyzer_capture: {k_list: [0], note: "capture each HW test; first run of each cell x mode"}

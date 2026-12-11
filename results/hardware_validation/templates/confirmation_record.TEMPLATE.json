@@ -1,0 +1,22 @@
+{
+  "_TEMPLATE": "NOT DATA. Do not edit by hand and do not use as a record: the gate checks record_sha256 and tool_written. Use `python tools/hw_validate.py confirm`.",
+  "schema": "hw_confirmation/1",
+  "tool_written": true,
+  "utc": null,
+  "operator": null,
+  "wiring_rev": null,
+  "dmm_model": null,
+  "photo": {"filename": null, "found": false, "sha256": null, "path": null},
+  "grounds": {"continuity_ohm": null},
+  "rails": {"resistance_5v_3v3_ohm": null, "uno_5v_v": null, "esp_3v3_v": null},
+  "lines": {
+    "D4_GPIO26": {"max_v": null, "high_v": null, "measured_at": "ESP32 pin GPIO26"},
+    "D2_GPIO16": {"max_v": null, "high_v": null, "measured_at": "ESP32 pin GPIO16"},
+    "A4_GPIO21": {"max_v": null, "high_v": null, "measured_at": "ESP32 pin GPIO21"},
+    "A5_GPIO22": {"max_v": null, "high_v": null, "measured_at": "ESP32 pin GPIO22"},
+    "D12_GPIO19": {"max_v": null, "high_v": null, "measured_at": "ESP32 pin GPIO19"}
+  },
+  "attestation_token_ok": false,
+  "record_id": null,
+  "record_sha256": null
+}

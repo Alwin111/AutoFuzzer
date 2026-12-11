@@ -1,0 +1,99 @@
+{
+ "tool": "wire_check.py",
+ "evidence_level": "CONFIG_VERIFIED",
+ "utc": "2026-12-11T15:26:44Z",
+ "results": [
+  {
+   "dir": "ESP->NUC",
+   "esp_gpio": 23,
+   "nucleo": "PA7",
+   "name": "SPI MOSI",
+   "idle_high": true,
+   "pulled_low_seen": true,
+   "others_fell": [],
+   "result": "PASS"
+  },
+  {
+   "dir": "ESP->NUC",
+   "esp_gpio": 18,
+   "nucleo": "PA5",
+   "name": "SPI SCK",
+   "idle_high": true,
+   "pulled_low_seen": true,
+   "others_fell": [],
+   "result": "PASS"
+  },
+  {
+   "dir": "ESP->NUC",
+   "esp_gpio": 5,
+   "nucleo": "PB6",
+   "name": "SPI CS",
+   "idle_high": true,
+   "pulled_low_seen": false,
+   "others_fell": [],
+   "result": "FAIL"
+  },
+  {
+   "dir": "ESP->NUC",
+   "esp_gpio": 17,
+   "nucleo": "PC11",
+   "name": "UART ESP-TX -> Nucleo RX",
+   "idle_high": true,
+   "pulled_low_seen": false,
+   "others_fell": [],
+   "result": "FAIL"
+  },
+  {
+   "dir": "ESP->NUC",
+   "esp_gpio": 21,
+   "nucleo": "PB9",
+   "name": "I2C SDA (D14)",
+   "idle_high": true,
+   "pulled_low_seen": false,
+   "others_fell": [
+    "PB8"
+   ],
+   "result": "FAIL"
+  },
+  {
+   "dir": "ESP->NUC",
+   "esp_gpio": 22,
+   "nucleo": "PB8",
+   "name": "I2C SCL (D15)",
+   "idle_high": true,
+   "pulled_low_seen": false,
+   "others_fell": [
+    "PB9"
+   ],
+   "result": "FAIL"
+  },
+  {
+   "dir": "NUC->ESP",
+   "esp_gpio": 19,
+   "nucleo": "PA6",
+   "name": "SPI MISO",
+   "esp_read_when_nucleo_low": 0,
+   "esp_read_when_nucleo_high": 1,
+   "result": "PASS"
+  },
+  {
+   "dir": "NUC->ESP",
+   "esp_gpio": 16,
+   "nucleo": "PC10",
+   "name": "UART Nucleo-TX -> ESP RX",
+   "esp_read_when_nucleo_low": 1,
+   "esp_read_when_nucleo_high": 1,
+   "result": "FAIL"
+  }
+ ],
+ "nucleo_idle_levels_all_released": {
+  "PA7": 1,
+  "PA5": 1,
+  "PB6": 1,
+  "PC11": 1,
+  "PB9": 1,
+  "PB8": 1,
+  "PA6": 1,
+  "PC10": 1
+ }
+}

@@ -1,0 +1,85 @@
+Processing nano_uart (board: nanoatmega328new; platform: atmelavr@5.3.0; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+inject_version: WARNING: no git hash available; using 'nogit' (not acceptable for measurement builds)
+inject_version: AF_FW_VERSION=0.1.0-dev AF_GIT_HASH=nogit
+CONFIGURATION: https://docs.platformio.org/page/boards/atmelavr/nanoatmega328new.html
+PLATFORM: Atmel AVR (5.3.0) > Arduino Nano ATmega328 (New Bootloader)
+HARDWARE: ATMEGA328P 16MHz, 2KB RAM, 30KB Flash
+DEBUG: Current (avr-stub) External (avr-stub, simavr)
+PACKAGES: 
+ - framework-arduino-avr @ 5.4.0 
+ - toolchain-atmelavr @ 1.70300.191015 (7.3.0)
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 5 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- SoftwareSerial @ 1.0
+|-- Wire @ 1.0
+Building in release mode
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/src/main.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/lib674/SoftwareSerial/SoftwareSerial.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/lib35d/Wire/Wire.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/lib35d/Wire/utility/twi.c.o
+Archiving /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/libFrameworkArduinoVariant.a
+Indexing /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/libFrameworkArduinoVariant.a
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/FrameworkArduino/CDC.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/FrameworkArduino/HardwareSerial.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/FrameworkArduino/HardwareSerial0.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/FrameworkArduino/HardwareSerial1.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/FrameworkArduino/HardwareSerial2.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/FrameworkArduino/HardwareSerial3.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/FrameworkArduino/IPAddress.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/FrameworkArduino/PluggableUSB.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/FrameworkArduino/Print.cpp.o
+Archiving /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/lib35d/libWire.a
+Indexing /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/lib35d/libWire.a
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/FrameworkArduino/Stream.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/FrameworkArduino/Tone.cpp.o
+Archiving /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/lib674/libSoftwareSerial.a
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/FrameworkArduino/USBCore.cpp.o
+Indexing /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/lib674/libSoftwareSerial.a
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/FrameworkArduino/WInterrupts.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/FrameworkArduino/WMath.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/FrameworkArduino/WString.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/FrameworkArduino/abi.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/FrameworkArduino/hooks.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/FrameworkArduino/main.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/FrameworkArduino/new.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/FrameworkArduino/wiring.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/FrameworkArduino/wiring_analog.c.o
+/home/spartan/.platformio/packages/framework-arduino-avr/cores/arduino/new.cpp: In function 'void* operator new(std::size_t, std::nothrow_t)':
+/home/spartan/.platformio/packages/framework-arduino-avr/cores/arduino/new.cpp:59:60: warning: unused parameter 'tag' [-Wunused-parameter]
+ void * operator new(std::size_t size, const std::nothrow_t tag) noexcept {
+                                                            ^~~
+/home/spartan/.platformio/packages/framework-arduino-avr/cores/arduino/new.cpp: In function 'void* operator new [](std::size_t, const std::nothrow_t&)':
+/home/spartan/.platformio/packages/framework-arduino-avr/cores/arduino/new.cpp:68:63: warning: unused parameter 'tag' [-Wunused-parameter]
+ void * operator new[](std::size_t size, const std::nothrow_t& tag) noexcept {
+                                                               ^~~
+/home/spartan/.platformio/packages/framework-arduino-avr/cores/arduino/new.cpp: In function 'void operator delete(void*, const std::nothrow_t&)':
+/home/spartan/.platformio/packages/framework-arduino-avr/cores/arduino/new.cpp:103:55: warning: unused parameter 'tag' [-Wunused-parameter]
+ void operator delete(void* ptr, const std::nothrow_t& tag) noexcept {
+                                                       ^~~
+/home/spartan/.platformio/packages/framework-arduino-avr/cores/arduino/new.cpp: In function 'void operator delete [](void*, const std::nothrow_t&)':
+/home/spartan/.platformio/packages/framework-arduino-avr/cores/arduino/new.cpp:106:57: warning: unused parameter 'tag' [-Wunused-parameter]
+ void operator delete[](void* ptr, const std::nothrow_t& tag) noexcept {
+                                                         ^~~
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/FrameworkArduino/wiring_digital.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/FrameworkArduino/wiring_pulse.S.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/FrameworkArduino/wiring_pulse.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/FrameworkArduino/wiring_shift.c.o
+Archiving /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/libFrameworkArduino.a
+Indexing /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/libFrameworkArduino.a
+Linking /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/firmware.elf
+Checking size /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=         ]  10.0% (used 204 bytes from 2048 bytes)
+Flash: [          ]   5.0% (used 1532 bytes from 30720 bytes)
+Building /tmp/claude-1000/s/399492500554/scratchpad/stub/build/nano_uart/firmware.hex
+========================= [SUCCESS] Took 0.57 seconds =========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+nano_uart      SUCCESS   00:00:00.571
+========================= 1 succeeded in 00:00:00.571 =========================

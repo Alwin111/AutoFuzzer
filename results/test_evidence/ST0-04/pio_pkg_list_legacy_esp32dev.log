@@ -1,0 +1,16 @@
+Resolving esp32dev dependencies...
+Platform espressif32 @ 6.7.0 (required: espressif32 @ 6.7.0)
+├── framework-arduinoespressif32 @ 3.20016.0 (required: platformio/framework-arduinoespressif32 @ ~3.20016.0)
+├── tool-esptoolpy @ 1.40501.0 (required: platformio/tool-esptoolpy @ ~1.40501.0)
+├── tool-mkfatfs @ 2.0.1 (required: platformio/tool-mkfatfs @ ~2.0.0)
+├── tool-mklittlefs @ 1.203.210628 (required: platformio/tool-mklittlefs @ ~1.203.0)
+├── tool-mkspiffs @ 2.230.0 (required: platformio/tool-mkspiffs @ ~2.230.0)
+├── tool-ninja @ 1.7.1 (required: platformio/tool-ninja @ ^1.7.0)
+├── toolchain-riscv32-esp @ 8.4.0+2021r2-patch5 (required: espressif/toolchain-riscv32-esp @ 8.4.0+2021r2-patch5)
+└── toolchain-xtensa-esp32 @ 8.4.0+2021r2-patch5 (required: espressif/toolchain-xtensa-esp32 @ 8.4.0+2021r2-patch5)
+
+Libraries
+├── Adafruit GFX Library @ 1.13.0 (required: adafruit/Adafruit GFX Library @ ^1.11.9)
+│   └── Adafruit BusIO @ 1.17.4 (required: Adafruit BusIO)
+└── Adafruit SSD1306 @ 2.5.18 (required: adafruit/Adafruit SSD1306 @ ^2.5.9)
+│   └── Adafruit GFX Library @ 2.0.0 (required: Adafruit GFX Library)

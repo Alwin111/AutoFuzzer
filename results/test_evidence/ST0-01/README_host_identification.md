@@ -1,0 +1,4 @@
+# ST0-01 host-side identification (2026-12-10) — NOT a substitute for photos
+- /dev/ttyUSB1: `esptool flash-id`: ESP32-D0WD-V3 rev v3.1, 40 MHz crystal, 4 MB flash (mfr 0x68? dev 0x4016 as printed), MAC ec:e3:34:1a:75:04. Raw: host_identification.log. Module shield/DevKit variant still UNKNOWN (needs photo).
+- /dev/ttyUSB0: CP2102 USB-UART; `avrdude -c arduino -b 115200 -p m328p -n` read signature 0x1e950f (ATmega328P), 115200 baud bootloader. This does NOT prove an Uno R3 (a Nano with new bootloader or a clone would look identical). NC-02/U-20 remain OPEN until a photo shows R3 silkscreen.
+- Controller flashed with `-e measurement` (fw 0.1.0-dev, git 8e63bd6ccfa4-dirty, flags=MEASUREMENT); boot + HELP/STATUS smoke log: controller_boot_smoke.log (first capture shows a reset-burst artefact, see docs/debug_log.md DBG-001).

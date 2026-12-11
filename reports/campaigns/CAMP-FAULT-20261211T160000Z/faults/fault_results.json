@@ -1,0 +1,355 @@
+[
+ {
+  "run": "uart_F1_s3235825792",
+  "proto": "uart",
+  "fault": 1,
+  "fault_desc": "overlength frame -> hang (no NAK)",
+  "seed": 3235825792,
+  "flashed": true,
+  "completed": true,
+  "events": {
+   "run_start": 1,
+   "diag": 5,
+   "tx": 82,
+   "rx": 65,
+   "outcome": 84,
+   "liveness_loss": 3,
+   "recovery": 3,
+   "run_end": 1
+  },
+  "outcomes": {
+   "CONFORMS": 65,
+   "EXPECTED_SILENCE": 5,
+   "SILENT_GAP": 9,
+   "HEARTBEAT_LOSS": 3,
+   "RESET_DETECTED": 2
+  },
+  "liveness_loss": [
+   {
+    "n": 193,
+    "t_us": 9369133,
+    "ev": "liveness_loss",
+    "age_ms": 350,
+    "last_seqs": [
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64
+    ]
+   },
+   {
+    "n": 218,
+    "t_us": 10993777,
+    "ev": "liveness_loss",
+    "age_ms": 350,
+    "last_seqs": [
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74
+    ]
+   },
+   {
+    "n": 238,
+    "t_us": 12371834,
+    "ev": "liveness_loss",
+    "age_ms": 350,
+    "last_seqs": [
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81
+    ]
+   }
+  ],
+  "recovery": [
+   {
+    "n": 195,
+    "t_us": 10086468,
+    "ev": "recovery",
+    "ms": 671,
+    "boot": 1
+   },
+   {
+    "n": 222,
+    "t_us": 11740150,
+    "ev": "recovery",
+    "ms": 728,
+    "boot": 3
+   },
+   {
+    "n": 242,
+    "t_us": 13093028,
+    "ev": "recovery",
+    "ms": 702,
+    "boot": 4
+   }
+  ],
+  "diag_last": {
+   "n": 243,
+   "t_us": 13111076,
+   "ev": "diag",
+   "boot": 4,
+   "flags": 3,
+   "fcount": 3,
+   "fseq": 77
+  },
+  "run_end": {
+   "n": 244,
+   "t_us": 13111154,
+   "ev": "run_end",
+   "packets": 82,
+   "counts": {
+    "CONFORMS": 65,
+    "EXPECTED_SILENCE": 5,
+    "SILENT_GAP": 9,
+    "HEARTBEAT_LOSS": 3,
+    "RESET_DETECTED": 2
+   },
+   "per_class": {
+    "VALID": {
+     "n": 41,
+     "CONFORMS": 41
+    },
+    "EMPTY": {
+     "n": 15,
+     "CONFORMS": 14,
+     "SILENT_GAP": 1,
+     "HEARTBEAT_LOSS": 2,
+     "RESET_DETECTED": 2
+    },
+    "MAX_LEN": {
+     "n": 14,
+     "CONFORMS": 10,
+     "SILENT_GAP": 4,
+     "HEARTBEAT_LOSS": 1
+    },
+    "OVERLENGTH": {
+     "n": 4,
+     "SILENT_GAP": 4
+    },
+    "TRUNCATED": {
+     "n": 5,
+     "EXPECTED_SILENCE": 5
+    }
+   },
+   "verdict": "EVENTS_FOUND",
+   "log_overflow": 0,
+   "hb_overflow": 0
+  }
+ },
+ {
+  "run": "uart_F1_s3235826769",
+  "proto": "uart",
+  "fault": 1,
+  "fault_desc": "overlength frame -> hang (no NAK)",
+  "seed": 3235826769,
+  "flashed": true,
+  "completed": true,
+  "events": {
+   "run_start": 1,
+   "diag": 4,
+   "tx": 81,
+   "rx": 65,
+   "outcome": 83,
+   "liveness_loss": 3,
+   "recovery": 3,
+   "run_end": 1
+  },
+  "outcomes": {
+   "CONFORMS": 65,
+   "EXPECTED_SILENCE": 3,
+   "SILENT_GAP": 10,
+   "HEARTBEAT_LOSS": 3,
+   "RESET_DETECTED": 2
+  },
+  "liveness_loss": [
+   {
+    "n": 190,
+    "t_us": 9286529,
+    "ev": "liveness_loss",
+    "age_ms": 350,
+    "last_seqs": [
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63
+    ]
+   },
+   {
+    "n": 206,
+    "t_us": 10594608,
+    "ev": "liveness_loss",
+    "age_ms": 350,
+    "last_seqs": [
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69
+    ]
+   },
+   {
+    "n": 218,
+    "t_us": 11649817,
+    "ev": "liveness_loss",
+    "age_ms": 350,
+    "last_seqs": [
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74
+    ]
+   }
+  ],
+  "recovery": [
+   {
+    "n": 194,
+    "t_us": 10062864,
+    "ev": "recovery",
+    "ms": 758,
+    "boot": 5
+   },
+   {
+    "n": 208,
+    "t_us": 11242505,
+    "ev": "recovery",
+    "ms": 601,
+    "boot": 5
+   },
+   {
+    "n": 220,
+    "t_us": 12320952,
+    "ev": "recovery",
+    "ms": 624,
+    "boot": 5
+   }
+  ],
+  "diag_last": {
+   "n": 239,
+   "t_us": 12939003,
+   "ev": "diag",
+   "boot": 7,
+   "flags": 3,
+   "fcount": 6,
+   "fseq": 70
+  },
+  "run_end": {
+   "n": 241,
+   "t_us": 12939551,
+   "ev": "run_end",
+   "packets": 81,
+   "counts": {
+    "CONFORMS": 65,
+    "EXPECTED_SILENCE": 3,
+    "SILENT_GAP": 10,
+    "HEARTBEAT_LOSS": 3,
+    "RESET_DETECTED": 2
+   },
+   "per_class": {
+    "VALID": {
+     "n": 41,
+     "CONFORMS": 40,
+     "SILENT_GAP": 1,
+     "HEARTBEAT_LOSS": 1
+    },
+    "EMPTY": {
+     "n": 18,
+     "CONFORMS": 17,
+     "SILENT_GAP": 1
+    },
+    "MAX_LEN": {
+     "n": 13,
+     "CONFORMS": 8,
+     "SILENT_GAP": 5,
+     "HEARTBEAT_LOSS": 1,
+     "RESET_DETECTED": 1
+    },
+    "OVERLENGTH": {
+     "n": 3,
+     "SILENT_GAP": 3,
+     "HEARTBEAT_LOSS": 1,
+     "RESET_DETECTED": 1
+    },
+    "TRUNCATED": {
+     "n": 3,
+     "EXPECTED_SILENCE": 3
+    }
+   },
+   "verdict": "EVENTS_FOUND",
+   "log_overflow": 0,
+   "hb_overflow": 0
+  }
+ }
+]

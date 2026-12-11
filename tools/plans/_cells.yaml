@@ -1,0 +1,57 @@
+# Cell catalogue (spec 12, table "Cells"). Shared by all plans; NOT a plan itself (leading underscore).
+# `wiring` is the instruction printed at HI-4 cell changes. It only POINTS to the spec tables; it does not restate pin values,
+# so it cannot go stale. Wiring evidence (photos, HW-01..HW-06 results) is the builder's, never inferred by this tool.
+cells:
+  U1:
+    stage: 1
+    profile: uno_uart
+    board: uno
+    interface: uart
+    rate: 9600
+    wiring: >-
+      Arduino Uno, UART (spec 8.5.B + 20.3). 5 V Uno signals must reach ESP32 GPIO only through the verified dividers/buffer
+      (never 5 V direct). Uno I2C firmware must NOT be loaded. Analyzer channel plan: CH0 GPIO17 TX, CH1 GPIO16 RX, CH2 GPIO26 heartbeat,
+      CH7 GPIO33 DUT_RST (spec 10.2). Check docs/decision_log.md DL-003 item 1 (UART level path) before powering.
+  U2:
+    stage: 1
+    profile: uno_i2c
+    board: uno
+    interface: i2c
+    rate: 100000
+    wiring: >-
+      Arduino Uno, I2C (spec 8.5.C + 20.4). Load the I2C DUT build (UART disabled). Single pull-up set, 3.3 V side, Uno AVR pull-ups
+      disabled in firmware. Analyzer: CH2 heartbeat, CH3 SDA, CH4 SCL, CH7 DUT_RST (spec 10.2 I2C column).
+  S1:
+    stage: 2
+    profile: nucleo_uart
+    board: nucleo
+    interface: uart
+    rate: 115200
+    wiring: >-
+      STM32 Nucleo-F446RE, UART 115200 (spec 8.5.A, all 3.3 V, direct). Confirm the Nucleo identity/pin map first (NC-01 / DL-003 item 7).
+      Analyzer: CH0 TX, CH1 RX, CH2 heartbeat, CH7 DUT_RST.
+  S1b:
+    stage: 2
+    profile: nucleo_uart_9600
+    board: nucleo
+    interface: uart
+    rate: 9600
+    wiring: >-
+      Same wiring as S1 (spec 8.5.A). Only the profile (9600 baud, matched to U1 for EV-06) differs; no physical change from S1.
+  S2:
+    stage: 2
+    profile: nucleo_spi
+    board: nucleo
+    interface: spi
+    rate: 1000000
+    wiring: >-
+      STM32 Nucleo-F446RE, SPI (spec 8.5.A, 9.6.3). SPI mode 0, software NSS. Analyzer: CH2 heartbeat, CH3 CS, CH4 SCK, CH5 MOSI, CH6 MISO,
+      CH7 DUT_RST. Reportable SCK <= floor(f_s/4) in {1,2,4} MHz (spec 10.3, HW-14).
+  S3:
+    stage: 2
+    profile: nucleo_i2c
+    board: nucleo
+    interface: i2c
+    rate: 100000
+    wiring: >-
+      STM32 Nucleo-F446RE, I2C slave 0x10 (spec 8.5.A, 20.4). Analyzer: CH2 heartbeat, CH3 SDA, CH4 SCL, CH7 DUT_RST.

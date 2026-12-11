@@ -1,0 +1,17 @@
+# EV-04 determinism and replay exactness (spec 12.5): U1 (Stage 1; S1 in Stage 2), F0, Quick 30 s:
+# 10 runs with the SAME seed (k=0) -> tx byte stream SHA-256 identical 10/10; a DIFFERENT seed (k=1) must differ.
+# Three runs are captured on the analyzer and decoded with tools/la_decode.py (HW-07, PL-04) - manual capture, prompted here.
+plan_id: ev04
+experiment_id: EV-04
+description: "EV-04 determinism: 10 repeats of one seed + 1 different seed, F0, Quick 30 s"
+stage: [1, 2]
+cells: [U1, S1]
+faults: [0]
+seeds: {k_list: [0], base: 0xC0DEC0DE, step: 977, include_default: false, repeats: 10, extra_seed_k: [1]}
+baselines:
+  - {label: B2, mode: fuzz, adaptive: 0}
+run: {duration_s: 30, policy: continue, diagpoll: 1}
+pre_steps: [DUTRST, WIRING_CHECK]
+randomise: false
+order_seed: 5
+analyzer_capture: {repeat_list: [0, 1, 2], note: "analyzer capture on the first three repeats of the repeated seed"}

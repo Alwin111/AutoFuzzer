@@ -1,0 +1,148 @@
+Processing esp32dev (platform: espressif32@6.7.0; board: esp32dev; framework: arduino)
+--------------------------------------------------------------------------------
+Tool Manager: Installing https://github.com/pioarduino/scons/releases/download/4.8.1/scons-local-4.8.1.tar.gz
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Tool Manager: tool-scons@4.40801.0 has been installed!
+Library Manager: Installing adafruit/Adafruit SSD1306 @ ^2.5.9
+Downloading 0% 10% 20% 30%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Library Manager: Adafruit SSD1306@2.5.18 has been installed!
+Library Manager: Resolving dependencies...
+Library Manager: Installing Adafruit GFX Library
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Library Manager: Adafruit GFX Library@2.0.0 has been installed!
+Library Manager: Resolving dependencies...
+Library Manager: Installing Adafruit BusIO
+Downloading 0% 10% 20% 30%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Library Manager: Adafruit BusIO@1.17.4 has been installed!
+Library Manager: Installing adafruit/Adafruit GFX Library @ ^1.11.9
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Library Manager: Adafruit GFX Library@1.13.0 has been installed!
+Library Manager: Resolving dependencies...
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32dev.html
+PLATFORM: Espressif 32 (6.7.0) > Espressif ESP32 Dev Module
+HARDWARE: ESP32 240MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 3.20016.0 (2.0.16) 
+ - tool-esptoolpy @ 1.40501.0 (4.5.1) 
+ - toolchain-xtensa-esp32 @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 37 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- Adafruit SSD1306 @ 2.5.18
+|-- Adafruit GFX Library @ 1.13.0
+|-- SPI @ 2.0.0
+|-- Wire @ 2.0.0
+Building in release mode
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/src/core/campaign.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/src/core/failure.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/src/core/prng.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/src/core/profiles.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/src/core/result.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/src/core/testcase.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/src/main.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/src/monitoring/crash_detector.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/src/monitoring/heartbeat.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/src/protocols/i2c_fuzzer.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/src/protocols/spi_fuzzer.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/src/protocols/uart_fuzzer.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/src/protocols/uart_parser.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/src/storage/failure_store.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/src/ui/buttons.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/src/ui/indicators.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/src/ui/oled_ui.cpp.o
+Building /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/bootloader.bin
+Generating partitions /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/partitions.bin
+esptool.py v4.5.1
+Creating esp32 image...
+Merged 1 ELF section
+Successfully created esp32 image.
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/lib573/Wire/Wire.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/lib808/SPI/SPI.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/lib0aa/Adafruit BusIO/Adafruit_BusIO_Register.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/lib0aa/Adafruit BusIO/Adafruit_GenericDevice.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/lib0aa/Adafruit BusIO/Adafruit_I2CDevice.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/lib0aa/Adafruit BusIO/Adafruit_SPIDevice.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/liba6b/Adafruit GFX Library@1.13.0/Adafruit_GFX.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/liba6b/Adafruit GFX Library@1.13.0/Adafruit_GrayOLED.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/liba6b/Adafruit GFX Library@1.13.0/Adafruit_SPITFT.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/liba6b/Adafruit GFX Library@1.13.0/glcdfont.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/libbd0/Adafruit SSD1306/Adafruit_SSD1306.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/Esp.cpp.o
+Archiving /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/lib808/libSPI.a
+Archiving /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/lib573/libWire.a
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/FirmwareMSC.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/FunctionalInterrupt.cpp.o
+Indexing /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/lib808/libSPI.a
+Indexing /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/lib573/libWire.a
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/HWCDC.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/HardwareSerial.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/IPAddress.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/IPv6Address.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/MD5Builder.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/Print.cpp.o
+Archiving /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/lib0aa/libAdafruit BusIO.a
+Indexing /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/lib0aa/libAdafruit BusIO.a
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/Stream.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/StreamString.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/Tone.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/USB.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/USBCDC.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/USBMSC.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/WMath.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/WString.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/base64.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/cbuf.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/esp32-hal-adc.c.o
+Archiving /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/libbd0/libAdafruit SSD1306.a
+Indexing /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/libbd0/libAdafruit SSD1306.a
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/esp32-hal-bt.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/esp32-hal-cpu.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/esp32-hal-dac.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/esp32-hal-gpio.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/esp32-hal-i2c-slave.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/esp32-hal-i2c.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/esp32-hal-ledc.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/esp32-hal-matrix.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/esp32-hal-misc.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/esp32-hal-psram.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/esp32-hal-rgb-led.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/esp32-hal-rmt.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/esp32-hal-sigmadelta.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/esp32-hal-spi.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/esp32-hal-time.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/esp32-hal-timer.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/esp32-hal-tinyusb.c.o
+Archiving /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/liba6b/libAdafruit GFX Library@1.13.0.a
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/esp32-hal-touch.c.o
+Indexing /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/liba6b/libAdafruit GFX Library@1.13.0.a
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/esp32-hal-uart.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/firmware_msc_fat.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/libb64/cdecode.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/libb64/cencode.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/main.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/stdlib_noniso.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/wiring_pulse.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/FrameworkArduino/wiring_shift.c.o
+Archiving /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/libFrameworkArduino.a
+Indexing /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/libFrameworkArduino.a
+Linking /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/firmware.elf
+Retrieving maximum program size /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/firmware.elf
+Checking size /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=         ]   8.2% (used 26984 bytes from 327680 bytes)
+Flash: [===       ]  25.5% (used 333797 bytes from 1310720 bytes)
+Building /tmp/claude-1000/s/399492500554/scratchpad/legbuild/esp32/esp32dev/firmware.bin
+esptool.py v4.5.1
+Creating esp32 image...
+Merged 2 ELF sections
+Successfully created esp32 image.
+======================== [SUCCESS] Took 111.17 seconds ========================

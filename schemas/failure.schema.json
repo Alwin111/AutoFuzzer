@@ -1,0 +1,315 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "https://autofuzzer.invalid/schemas/failure.schema.json",
+ "title": "AutoFuzzer failure record, spec 19.8 (immutable; derived minimised candidates reference original_failure_id)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "run_id",
+  "failure_id",
+  "profile",
+  "interface",
+  "board",
+  "fw_hash",
+  "seed",
+  "prng_version",
+  "prng_state",
+  "seq",
+  "cls",
+  "phase",
+  "expect",
+  "event_type",
+  "tx_bytes",
+  "rx_bytes",
+  "t_tx_us",
+  "heartbeat",
+  "diag",
+  "recovery",
+  "capture_ref",
+  "classification_confidence"
+ ],
+ "properties": {
+  "run_id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "failure_id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "profile": {
+   "type": "string"
+  },
+  "interface": {
+   "enum": [
+    "uart",
+    "spi",
+    "i2c",
+    "loopback"
+   ]
+  },
+  "board": {
+   "enum": [
+    "uno",
+    "nucleo",
+    "nano",
+    "esp32",
+    "unknown"
+   ]
+  },
+  "fw_hash": {
+   "type": "string"
+  },
+  "seed": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 4294967295
+  },
+  "prng_version": {
+   "enum": [
+    "xorshift32-reject-v2",
+    "xorshift32-modulo-v1"
+   ]
+  },
+  "prng_state": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 4294967295
+  },
+  "seq": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 65535
+  },
+  "cls": {
+   "enum": [
+    "VALID",
+    "EMPTY",
+    "MAX_LEN",
+    "OVERLENGTH",
+    "BAD_CHECKSUM",
+    "TRUNCATED",
+    "RANDOM",
+    "BAD_HEADER",
+    "BAD_LEN",
+    "SEQ_JUMP"
+   ]
+  },
+  "phase": {
+   "enum": [
+    "BASELINE",
+    "BOUNDARY",
+    "OVERLENGTH",
+    "CHECKSUM",
+    "MALFORMED",
+    "RANDOM",
+    "FREEFORM",
+    "DONE"
+   ]
+  },
+  "expect": {
+   "enum": [
+    "ACK",
+    "NAK_LENGTH",
+    "NAK_CHECKSUM",
+    "NONE"
+   ]
+  },
+  "event_type": {
+   "enum": [
+    "UNEXPECTED_REPLY",
+    "WRONG_STATUS",
+    "WRONG_SEQUENCE",
+    "SILENT_GAP",
+    "HEARTBEAT_LOSS",
+    "RESET_DETECTED"
+   ]
+  },
+  "tx_bytes": {
+   "type": "string",
+   "pattern": "^([0-9A-Fa-f]{2})+$",
+   "description": "exact bytes transmitted, hex"
+  },
+  "rx_bytes": {
+   "type": "string",
+   "pattern": "^([0-9A-Fa-f]{2})*$"
+  },
+  "t_tx_us": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "t_rx_us": {
+   "type": [
+    "integer",
+    "null"
+   ],
+   "minimum": 0
+  },
+  "heartbeat": {
+   "type": "object",
+   "required": [
+    "alive",
+    "last_edge_age_ms",
+    "overflow"
+   ],
+   "properties": {
+    "alive": {
+     "type": "boolean"
+    },
+    "last_edge_age_ms": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 0
+    },
+    "overflow": {
+     "type": "integer",
+     "minimum": 0
+    }
+   },
+   "additionalProperties": false
+  },
+  "diag": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "properties": {
+    "boot": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 65535
+    },
+    "flags": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 255
+    },
+    "fcount": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 255
+    },
+    "fseq": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 65535
+    }
+   },
+   "required": [
+    "boot",
+    "flags",
+    "fcount",
+    "fseq"
+   ],
+   "additionalProperties": false
+  },
+  "recovery": {
+   "type": "object",
+   "required": [
+    "attempted"
+   ],
+   "properties": {
+    "attempted": {
+     "type": "boolean"
+    },
+    "recovered": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "ms": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 0
+    },
+    "boot": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "capture_ref": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "classification_confidence": {
+   "enum": [
+    "HIGH",
+    "MEDIUM",
+    "LOW",
+    "UNCLASSIFIED"
+   ]
+  },
+  "replay": {
+   "type": "object",
+   "properties": {
+    "cold": {
+     "$ref": "#/definitions/rp"
+    },
+    "warm": {
+     "$ref": "#/definitions/rp"
+    }
+   },
+   "additionalProperties": false
+  },
+  "original_failure_id": {
+   "type": "string",
+   "description": "present only on derived (minimised) candidates; the original record is never overwritten"
+  },
+  "removed_ranges": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "minItems": 2,
+    "maxItems": 2
+   }
+  },
+  "minimisation_ratio": {
+   "type": "number",
+   "minimum": 0,
+   "maximum": 1
+  }
+ },
+ "definitions": {
+  "rp": {
+   "type": "object",
+   "required": [
+    "R",
+    "k",
+    "class"
+   ],
+   "properties": {
+    "R": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "k": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "class": {
+     "enum": [
+      "DETERMINISTIC",
+      "INTERMITTENT",
+      "NOT_REPRODUCED"
+     ]
+    }
+   },
+   "additionalProperties": false
+  }
+ }
+}

@@ -1,0 +1,65 @@
+Processing nanoatmega328 (platform: atmelavr; board: nanoatmega328; framework: arduino)
+--------------------------------------------------------------------------------
+Tool Manager: Installing https://github.com/pioarduino/scons/releases/download/4.8.1/scons-local-4.8.1.tar.gz
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Tool Manager: tool-scons@4.40801.0 has been installed!
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/atmelavr/nanoatmega328.html
+PLATFORM: Atmel AVR (5.3.0) > Arduino Nano ATmega328
+HARDWARE: ATMEGA328P 16MHz, 2KB RAM, 30KB Flash
+DEBUG: Current (avr-stub) External (avr-stub, simavr)
+PACKAGES: 
+ - framework-arduino-avr @ 5.4.0 
+ - toolchain-atmelavr @ 1.70300.191015 (7.3.0)
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 5 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- SoftwareSerial @ 1.0
+|-- Wire @ 1.0
+Building in release mode
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/src/main.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/lib674/SoftwareSerial/SoftwareSerial.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/lib35d/Wire/Wire.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/lib35d/Wire/utility/twi.c.o
+Archiving /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/libFrameworkArduinoVariant.a
+Indexing /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/libFrameworkArduinoVariant.a
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/FrameworkArduino/CDC.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/FrameworkArduino/HardwareSerial.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/FrameworkArduino/HardwareSerial0.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/FrameworkArduino/HardwareSerial1.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/FrameworkArduino/HardwareSerial2.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/FrameworkArduino/HardwareSerial3.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/FrameworkArduino/IPAddress.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/FrameworkArduino/PluggableUSB.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/FrameworkArduino/Print.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/FrameworkArduino/Stream.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/FrameworkArduino/Tone.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/FrameworkArduino/USBCore.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/FrameworkArduino/WInterrupts.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/FrameworkArduino/WMath.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/FrameworkArduino/WString.cpp.o
+Archiving /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/lib674/libSoftwareSerial.a
+Archiving /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/lib35d/libWire.a
+Indexing /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/lib674/libSoftwareSerial.a
+Indexing /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/lib35d/libWire.a
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/FrameworkArduino/abi.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/FrameworkArduino/hooks.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/FrameworkArduino/main.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/FrameworkArduino/new.cpp.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/FrameworkArduino/wiring.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/FrameworkArduino/wiring_analog.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/FrameworkArduino/wiring_digital.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/FrameworkArduino/wiring_pulse.S.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/FrameworkArduino/wiring_pulse.c.o
+Compiling /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/FrameworkArduino/wiring_shift.c.o
+Archiving /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/libFrameworkArduino.a
+Indexing /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/libFrameworkArduino.a
+Linking /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/firmware.elf
+Checking size /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [===       ]  25.9% (used 531 bytes from 2048 bytes)
+Flash: [==        ]  20.6% (used 6334 bytes from 30720 bytes)
+Building /tmp/claude-1000/s/399492500554/scratchpad/legbuild/nano/nanoatmega328/firmware.hex
+========================= [SUCCESS] Took 21.47 seconds =========================

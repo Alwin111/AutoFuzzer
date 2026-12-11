@@ -1,0 +1,54 @@
+build_dut: env=nucleo_uart PLATFORMIO_BUILD_FLAGS='-DAF_FAULT=0 -DAF_DUT_IF=UART -DAF_BOARD=NUCLEO'
+build_dut: /home/spartan/.platformio/penv/bin/pio run -d /home/spartan/inctf26_frimware/AutoFuzzer/firmware/dut/stm32 -e nucleo_uart -t upload
+Processing nucleo_uart (platform: ststm32@19.7.1; framework: arduino; board: nucleo_f446re)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+inject_version: AF_FW_VERSION=0.1.0-dev AF_GIT_HASH=8e63bd6ccfa4-dirty
+CONFIGURATION: https://docs.platformio.org/page/boards/ststm32/nucleo_f446re.html
+PLATFORM: ST STM32 (19.7.1) > ST Nucleo F446RE
+HARDWARE: STM32F446RET6 180MHz, 128KB RAM, 512KB Flash
+DEBUG: Current (stlink) On-board (stlink) External (blackmagic, cmsis-dap, jlink)
+PACKAGES: 
+ - framework-arduinoststm32 @ 4.21200.0 (2.12.0) 
+ - framework-cmsis @ 2.60300.0 (6.3.0) 
+ - framework-cmsis-dsp @ 1.16.2 
+ - tool-dfuutil @ 1.11.0 
+ - tool-dfuutil-arduino @ 1.11.0 
+ - tool-openocd @ 3.1200.7 (12.0) 
+ - tool-stm32duino @ 1.0.1 
+ - tool-stm32flash @ 0.7.0 
+ - toolchain-gccarmnoneeabi @ 1.120301.0 (12.3.1)
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 14 compatible libraries
+Scanning dependencies...
+No dependencies
+Building in release mode
+Checking size .pio/build/nucleo_uart/firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [          ]   1.6% (used 2152 bytes from 131072 bytes)
+Flash: [          ]   3.6% (used 18824 bytes from 524288 bytes)
+Configuring upload protocol...
+AVAILABLE: blackmagic, cmsis-dap, jlink, mbed, stlink
+CURRENT: upload_protocol = stlink
+Uploading .pio/build/nucleo_uart/firmware.elf
+xPack Open On-Chip Debugger 0.12.0+dev-02228-ge5888bda3-dirty (2025-10-04-22:42)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+srst_only separate srst_nogate srst_open_drain connect_deassert_srst
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x01000000 pc: 0x08003cb8 msp: 0x20020000
+** Programming Started **
+** Programming Finished **
+** Verify Started **
+** Verified OK **
+** Resetting Target **
+shutdown command invoked
+========================= [SUCCESS] Took 3.55 seconds =========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+nucleo_uart    SUCCESS   00:00:03.554
+========================= 1 succeeded in 00:00:03.554 =========================
+build_dut: OK (nucleo_uart, fault=0)

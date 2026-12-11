@@ -1,0 +1,22 @@
+# EV-02 baselines (spec 12.3): faults F1 and F4, seeds k=0..29 identical across baselines, 60 s.
+# B0 valid_only, B1 random_bytes, B2 static class-aware (fuzz, adaptive 0), B3 adaptive. B4 (host-PC fuzzer) is NOT in this plan.
+# Stage 1: cell U1, all four baselines. Stage 2 replication (S1: B0 and B2 only) is selected with --stage 2 (see stage_overrides).
+plan_id: ev02
+experiment_id: EV-02
+description: "EV-02 baselines B0..B3 on F1,F4 (U1); Stage-2 replication B0,B2 on S1"
+stage: [1, 2]
+cells: [U1, S1]
+faults: [1, 4]
+seeds: {count: 30, base: 0xC0DEC0DE, step: 977, include_default: false}
+baselines:
+  - {label: B0, mode: valid_only, adaptive: 0}
+  - {label: B1, mode: random_bytes, adaptive: 0}
+  - {label: B2, mode: fuzz, adaptive: 0}
+  - {label: B3, mode: fuzz, adaptive: 1}
+stage_overrides:
+  2: {baselines: [B0, B2]}
+run: {duration_s: 60, policy: continue, diagpoll: 1}
+pre_steps: [DUTRST, WIRING_CHECK]
+randomise: true
+order_seed: 3
+analyzer_capture: {k_list: []}

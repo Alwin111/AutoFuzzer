@@ -1,0 +1,31 @@
+esptool chip-id/flash-id on /dev/ttyUSB1 2026-12-10T16:30:19Z
+esptool v5.3.1
+Serial port /dev/ttyUSB1:
+Connecting.....
+Detecting chip type... ESP32
+Connected to ESP32 on /dev/ttyUSB1:
+Chip type:          ESP32-D0WD-V3 (revision v3.1)
+Features:           Wi-Fi, BT, Dual Core + LP Core, 240MHz, Vref calibration in eFuse, Coding Scheme None
+Crystal frequency:  40MHz
+MAC:                ec:e3:34:1a:75:04
+
+Uploading stub flasher...
+Running stub flasher...
+Stub flasher running.
+
+Flash Memory Information:
+=========================
+Manufacturer: 68
+Device: 4016
+Detected flash size: 4MB
+Flash voltage set by a strapping pin: 3.3V
+
+Hard resetting via RTS pin...
+
+avrdude -n signature on /dev/ttyUSB0:
+
+avrdude: AVR device initialized and ready to accept instructions
+avrdude: device signature = 0x1e950f (probably m328p)
+
+avrdude done.  Thank you.
+

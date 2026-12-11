@@ -1,0 +1,1141 @@
+[
+ {
+  "run": "uart_F2_s3235831001",
+  "proto": "uart",
+  "fault": 2,
+  "fault_desc": "bad-CRC frame -> 2 s stall",
+  "seed": 3235831001,
+  "flashed": true,
+  "completed": true,
+  "events": {
+   "run_start": 1,
+   "diag": 10,
+   "tx": 242,
+   "rx": 166,
+   "outcome": 249,
+   "liveness_loss": 9,
+   "recovery": 9,
+   "run_end": 1
+  },
+  "outcomes": {
+   "CONFORMS": 166,
+   "EXPECTED_SILENCE": 34,
+   "SILENT_GAP": 33,
+   "HEARTBEAT_LOSS": 9,
+   "RESET_DETECTED": 7
+  },
+  "liveness_loss": [
+   {
+    "n": 368,
+    "t_us": 15563207,
+    "ev": "liveness_loss",
+    "age_ms": 350,
+    "last_seqs": [
+     111,
+     112,
+     113,
+     114,
+     115,
+     116,
+     117,
+     118,
+     119,
+     120,
+     121,
+     122,
+     123,
+     124,
+     125,
+     126
+    ]
+   },
+   {
+    "n": 429,
+    "t_us": 18325009,
+    "ev": "liveness_loss",
+    "age_ms": 350,
+    "last_seqs": [
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143,
+     144,
+     145,
+     146,
+     147,
+     148
+    ]
+   },
+   {
+    "n": 443,
+    "t_us": 19513269,
+    "ev": "liveness_loss",
+    "age_ms": 350,
+    "last_seqs": [
+     138,
+     139,
+     140,
+     141,
+     142,
+     143,
+     144,
+     145,
+     146,
+     147,
+     148,
+     149,
+     150,
+     151,
+     152,
+     153
+    ]
+   }
+  ],
+  "recovery": [
+   {
+    "n": 370,
+    "t_us": 16217616,
+    "ev": "recovery",
+    "ms": 608,
+    "boot": 1
+   },
+   {
+    "n": 433,
+    "t_us": 19081760,
+    "ev": "recovery",
+    "ms": 738,
+    "boot": 3
+   },
+   {
+    "n": 447,
+    "t_us": 20245237,
+    "ev": "recovery",
+    "ms": 713,
+    "boot": 4
+   }
+  ],
+  "diag_last": {
+   "n": 685,
+   "t_us": 32892084,
+   "ev": "diag",
+   "boot": 10,
+   "flags": 3,
+   "fcount": 9,
+   "fseq": 224
+  },
+  "run_end": {
+   "n": 687,
+   "t_us": 32892605,
+   "ev": "run_end",
+   "packets": 242,
+   "counts": {
+    "CONFORMS": 166,
+    "EXPECTED_SILENCE": 34,
+    "SILENT_GAP": 33,
+    "HEARTBEAT_LOSS": 9,
+    "RESET_DETECTED": 7
+   },
+   "per_class": {
+    "VALID": {
+     "n": 56,
+     "CONFORMS": 54,
+     "SILENT_GAP": 2,
+     "HEARTBEAT_LOSS": 1,
+     "RESET_DETECTED": 1
+    },
+    "EMPTY": {
+     "n": 32,
+     "CONFORMS": 30,
+     "SILENT_GAP": 2
+    },
+    "MAX_LEN": {
+     "n": 25,
+     "CONFORMS": 23,
+     "SILENT_GAP": 2
+    },
+    "OVERLENGTH": {
+     "n": 41,
+     "CONFORMS": 37,
+     "SILENT_GAP": 4,
+     "HEARTBEAT_LOSS": 3,
+     "RESET_DETECTED": 1
+    },
+    "BAD_CHECKSUM": {
+     "n": 18,
+     "SILENT_GAP": 18,
+     "HEARTBEAT_LOSS": 2,
+     "RESET_DETECTED": 2
+    },
+    "TRUNCATED": {
+     "n": 24,
+     "EXPECTED_SILENCE": 24,
+     "HEARTBEAT_LOSS": 2,
+     "RESET_DETECTED": 1
+    },
+    "RANDOM": {
+     "n": 18,
+     "CONFORMS": 15,
+     "SILENT_GAP": 3,
+     "HEARTBEAT_LOSS": 1,
+     "RESET_DETECTED": 1
+    },
+    "BAD_HEADER": {
+     "n": 10,
+     "EXPECTED_SILENCE": 10,
+     "RESET_DETECTED": 1
+    },
+    "BAD_LEN": {
+     "n": 7,
+     "CONFORMS": 5,
+     "SILENT_GAP": 2
+    },
+    "SEQ_JUMP": {
+     "n": 2,
+     "CONFORMS": 2
+    }
+   },
+   "verdict": "EVENTS_FOUND",
+   "log_overflow": 0,
+   "hb_overflow": 0
+  }
+ },
+ {
+  "run": "uart_F2_s3235831002",
+  "proto": "uart",
+  "fault": 2,
+  "fault_desc": "bad-CRC frame -> 2 s stall",
+  "seed": 3235831002,
+  "flashed": true,
+  "completed": true,
+  "events": {
+   "run_start": 1,
+   "diag": 11,
+   "tx": 234,
+   "rx": 165,
+   "outcome": 242,
+   "liveness_loss": 10,
+   "recovery": 10,
+   "run_end": 1
+  },
+  "outcomes": {
+   "CONFORMS": 165,
+   "EXPECTED_SILENCE": 22,
+   "SILENT_GAP": 37,
+   "HEARTBEAT_LOSS": 10,
+   "RESET_DETECTED": 8
+  },
+  "liveness_loss": [
+   {
+    "n": 334,
+    "t_us": 14213650,
+    "ev": "liveness_loss",
+    "age_ms": 350,
+    "last_seqs": [
+     97,
+     98,
+     99,
+     100,
+     101,
+     102,
+     103,
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110,
+     111,
+     112
+    ]
+   },
+   {
+    "n": 442,
+    "t_us": 18621900,
+    "ev": "liveness_loss",
+    "age_ms": 350,
+    "last_seqs": [
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143,
+     144,
+     145,
+     146,
+     147,
+     148,
+     149
+    ]
+   },
+   {
+    "n": 456,
+    "t_us": 19786014,
+    "ev": "liveness_loss",
+    "age_ms": 350,
+    "last_seqs": [
+     139,
+     140,
+     141,
+     142,
+     143,
+     144,
+     145,
+     146,
+     147,
+     148,
+     149,
+     150,
+     151,
+     152,
+     153,
+     154
+    ]
+   }
+  ],
+  "recovery": [
+   {
+    "n": 338,
+    "t_us": 14990402,
+    "ev": "recovery",
+    "ms": 758,
+    "boot": 11
+   },
+   {
+    "n": 446,
+    "t_us": 19354366,
+    "ev": "recovery",
+    "ms": 714,
+    "boot": 12
+   },
+   {
+    "n": 460,
+    "t_us": 20519220,
+    "ev": "recovery",
+    "ms": 714,
+    "boot": 13
+   }
+  ],
+  "diag_last": {
+   "n": 666,
+   "t_us": 32716221,
+   "ev": "diag",
+   "boot": 20,
+   "flags": 3,
+   "fcount": 19,
+   "fseq": 227
+  },
+  "run_end": {
+   "n": 674,
+   "t_us": 32963160,
+   "ev": "run_end",
+   "packets": 234,
+   "counts": {
+    "CONFORMS": 165,
+    "EXPECTED_SILENCE": 22,
+    "SILENT_GAP": 37,
+    "HEARTBEAT_LOSS": 10,
+    "RESET_DETECTED": 8
+   },
+   "per_class": {
+    "VALID": {
+     "n": 54,
+     "CONFORMS": 52,
+     "SILENT_GAP": 2
+    },
+    "EMPTY": {
+     "n": 23,
+     "CONFORMS": 21,
+     "SILENT_GAP": 2
+    },
+    "MAX_LEN": {
+     "n": 35,
+     "CONFORMS": 35
+    },
+    "OVERLENGTH": {
+     "n": 47,
+     "CONFORMS": 39,
+     "SILENT_GAP": 8,
+     "HEARTBEAT_LOSS": 2,
+     "RESET_DETECTED": 2
+    },
+    "BAD_CHECKSUM": {
+     "n": 19,
+     "SILENT_GAP": 19,
+     "HEARTBEAT_LOSS": 3,
+     "RESET_DETECTED": 1
+    },
+    "TRUNCATED": {
+     "n": 15,
+     "EXPECTED_SILENCE": 15,
+     "HEARTBEAT_LOSS": 2,
+     "RESET_DETECTED": 2
+    },
+    "RANDOM": {
+     "n": 14,
+     "CONFORMS": 10,
+     "SILENT_GAP": 4,
+     "HEARTBEAT_LOSS": 3,
+     "RESET_DETECTED": 3
+    },
+    "BAD_HEADER": {
+     "n": 7,
+     "EXPECTED_SILENCE": 7
+    },
+    "BAD_LEN": {
+     "n": 6,
+     "CONFORMS": 4,
+     "SILENT_GAP": 2
+    },
+    "SEQ_JUMP": {
+     "n": 4,
+     "CONFORMS": 4
+    }
+   },
+   "verdict": "EVENTS_FOUND",
+   "log_overflow": 0,
+   "hb_overflow": 0
+  }
+ },
+ {
+  "run": "uart_F2_s3235831003",
+  "proto": "uart",
+  "fault": 2,
+  "fault_desc": "bad-CRC frame -> 2 s stall",
+  "seed": 3235831003,
+  "flashed": true,
+  "completed": true,
+  "events": {
+   "run_start": 1,
+   "diag": 11,
+   "tx": 234,
+   "rx": 157,
+   "outcome": 241,
+   "liveness_loss": 11,
+   "recovery": 11,
+   "transport_error": 1,
+   "run_end": 1
+  },
+  "outcomes": {
+   "CONFORMS": 157,
+   "EXPECTED_SILENCE": 27,
+   "SILENT_GAP": 39,
+   "HEARTBEAT_LOSS": 11,
+   "RESET_DETECTED": 7
+  },
+  "liveness_loss": [
+   {
+    "n": 343,
+    "t_us": 14498958,
+    "ev": "liveness_loss",
+    "age_ms": 350,
+    "last_seqs": [
+     100,
+     101,
+     102,
+     103,
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115
+    ]
+   },
+   {
+    "n": 369,
+    "t_us": 16122824,
+    "ev": "liveness_loss",
+    "age_ms": 350,
+    "last_seqs": [
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115,
+     116,
+     117,
+     118,
+     119,
+     120,
+     121,
+     122,
+     123,
+     124
+    ]
+   },
+   {
+    "n": 403,
+    "t_us": 17986799,
+    "ev": "liveness_loss",
+    "age_ms": 350,
+    "last_seqs": [
+     121,
+     122,
+     123,
+     124,
+     125,
+     126,
+     127,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136
+    ]
+   }
+  ],
+  "recovery": [
+   {
+    "n": 347,
+    "t_us": 15291304,
+    "ev": "recovery",
+    "ms": 773,
+    "boot": 22
+   },
+   {
+    "n": 373,
+    "t_us": 16855112,
+    "ev": "recovery",
+    "ms": 713,
+    "boot": 23
+   },
+   {
+    "n": 405,
+    "t_us": 18643226,
+    "ev": "recovery",
+    "ms": 610,
+    "boot": 23
+   }
+  ],
+  "diag_last": {
+   "n": 667,
+   "t_us": 33440270,
+   "ev": "diag",
+   "boot": 32,
+   "flags": 3,
+   "fcount": 31,
+   "fseq": 229
+  },
+  "run_end": {
+   "n": 668,
+   "t_us": 33440351,
+   "ev": "run_end",
+   "packets": 234,
+   "counts": {
+    "CONFORMS": 157,
+    "EXPECTED_SILENCE": 27,
+    "SILENT_GAP": 39,
+    "HEARTBEAT_LOSS": 11,
+    "RESET_DETECTED": 7
+   },
+   "per_class": {
+    "VALID": {
+     "n": 53,
+     "CONFORMS": 52,
+     "SILENT_GAP": 1
+    },
+    "EMPTY": {
+     "n": 34,
+     "CONFORMS": 32,
+     "SILENT_GAP": 2
+    },
+    "MAX_LEN": {
+     "n": 23,
+     "CONFORMS": 21,
+     "SILENT_GAP": 2,
+     "HEARTBEAT_LOSS": 1,
+     "RESET_DETECTED": 1
+    },
+    "OVERLENGTH": {
+     "n": 31,
+     "CONFORMS": 24,
+     "SILENT_GAP": 7,
+     "HEARTBEAT_LOSS": 2,
+     "RESET_DETECTED": 2
+    },
+    "BAD_CHECKSUM": {
+     "n": 21,
+     "SILENT_GAP": 21,
+     "HEARTBEAT_LOSS": 3,
+     "RESET_DETECTED": 1
+    },
+    "TRUNCATED": {
+     "n": 16,
+     "EXPECTED_SILENCE": 16,
+     "HEARTBEAT_LOSS": 1
+    },
+    "RANDOM": {
+     "n": 23,
+     "CONFORMS": 19,
+     "SILENT_GAP": 4,
+     "HEARTBEAT_LOSS": 4,
+     "RESET_DETECTED": 3
+    },
+    "BAD_HEADER": {
+     "n": 11,
+     "EXPECTED_SILENCE": 11
+    },
+    "BAD_LEN": {
+     "n": 8,
+     "CONFORMS": 7,
+     "SILENT_GAP": 1
+    },
+    "SEQ_JUMP": {
+     "n": 3,
+     "CONFORMS": 2,
+     "SILENT_GAP": 1
+    }
+   },
+   "verdict": "EVENTS_FOUND",
+   "log_overflow": 0,
+   "hb_overflow": 0
+  }
+ },
+ {
+  "run": "uart_F4_s3235831001",
+  "proto": "uart",
+  "fault": 4,
+  "fault_desc": "DATA len>=16 with payload[0]==0x7E -> hang",
+  "seed": 3235831001,
+  "flashed": true,
+  "completed": true,
+  "events": {
+   "run_start": 1,
+   "diag": 7,
+   "tx": 299,
+   "rx": 251,
+   "outcome": 299,
+   "run_end": 1
+  },
+  "outcomes": {
+   "CONFORMS": 251,
+   "EXPECTED_SILENCE": 48
+  },
+  "liveness_loss": [],
+  "recovery": [],
+  "diag_last": {
+   "n": 857,
+   "t_us": 32905705,
+   "ev": "diag",
+   "boot": 1,
+   "flags": 3,
+   "fcount": 0,
+   "fseq": 0
+  },
+  "run_end": {
+   "n": 858,
+   "t_us": 32905782,
+   "ev": "run_end",
+   "packets": 299,
+   "counts": {
+    "CONFORMS": 251,
+    "EXPECTED_SILENCE": 48
+   },
+   "per_class": {
+    "VALID": {
+     "n": 59,
+     "CONFORMS": 59
+    },
+    "EMPTY": {
+     "n": 35,
+     "CONFORMS": 35
+    },
+    "MAX_LEN": {
+     "n": 21,
+     "CONFORMS": 21
+    },
+    "OVERLENGTH": {
+     "n": 50,
+     "CONFORMS": 50
+    },
+    "BAD_CHECKSUM": {
+     "n": 50,
+     "CONFORMS": 50
+    },
+    "TRUNCATED": {
+     "n": 34,
+     "EXPECTED_SILENCE": 34
+    },
+    "RANDOM": {
+     "n": 24,
+     "CONFORMS": 24
+    },
+    "BAD_HEADER": {
+     "n": 14,
+     "EXPECTED_SILENCE": 14
+    },
+    "BAD_LEN": {
+     "n": 9,
+     "CONFORMS": 9
+    },
+    "SEQ_JUMP": {
+     "n": 3,
+     "CONFORMS": 3
+    }
+   },
+   "verdict": "COMPLETED",
+   "log_overflow": 0,
+   "hb_overflow": 0
+  }
+ },
+ {
+  "run": "uart_F4_s3235831002",
+  "proto": "uart",
+  "fault": 4,
+  "fault_desc": "DATA len>=16 with payload[0]==0x7E -> hang",
+  "seed": 3235831002,
+  "flashed": true,
+  "completed": true,
+  "events": {
+   "run_start": 1,
+   "diag": 7,
+   "tx": 299,
+   "rx": 268,
+   "outcome": 299,
+   "run_end": 1
+  },
+  "outcomes": {
+   "CONFORMS": 268,
+   "EXPECTED_SILENCE": 31
+  },
+  "liveness_loss": [],
+  "recovery": [],
+  "diag_last": {
+   "n": 874,
+   "t_us": 32905667,
+   "ev": "diag",
+   "boot": 1,
+   "flags": 3,
+   "fcount": 0,
+   "fseq": 0
+  },
+  "run_end": {
+   "n": 875,
+   "t_us": 32905744,
+   "ev": "run_end",
+   "packets": 299,
+   "counts": {
+    "CONFORMS": 268,
+    "EXPECTED_SILENCE": 31
+   },
+   "per_class": {
+    "VALID": {
+     "n": 61,
+     "CONFORMS": 61
+    },
+    "EMPTY": {
+     "n": 31,
+     "CONFORMS": 31
+    },
+    "MAX_LEN": {
+     "n": 38,
+     "CONFORMS": 38
+    },
+    "OVERLENGTH": {
+     "n": 54,
+     "CONFORMS": 54
+    },
+    "BAD_CHECKSUM": {
+     "n": 42,
+     "CONFORMS": 42
+    },
+    "TRUNCATED": {
+     "n": 17,
+     "EXPECTED_SILENCE": 17
+    },
+    "RANDOM": {
+     "n": 31,
+     "CONFORMS": 31
+    },
+    "BAD_HEADER": {
+     "n": 14,
+     "EXPECTED_SILENCE": 14
+    },
+    "BAD_LEN": {
+     "n": 8,
+     "CONFORMS": 8
+    },
+    "SEQ_JUMP": {
+     "n": 3,
+     "CONFORMS": 3
+    }
+   },
+   "verdict": "COMPLETED",
+   "log_overflow": 0,
+   "hb_overflow": 0
+  }
+ },
+ {
+  "run": "uart_F4_s3235831003",
+  "proto": "uart",
+  "fault": 4,
+  "fault_desc": "DATA len>=16 with payload[0]==0x7E -> hang",
+  "seed": 3235831003,
+  "flashed": true,
+  "completed": true,
+  "events": {
+   "run_start": 1,
+   "diag": 7,
+   "tx": 299,
+   "rx": 253,
+   "outcome": 299,
+   "run_end": 1
+  },
+  "outcomes": {
+   "CONFORMS": 253,
+   "EXPECTED_SILENCE": 46
+  },
+  "liveness_loss": [],
+  "recovery": [],
+  "diag_last": {
+   "n": 859,
+   "t_us": 32905193,
+   "ev": "diag",
+   "boot": 1,
+   "flags": 3,
+   "fcount": 0,
+   "fseq": 0
+  },
+  "run_end": {
+   "n": 860,
+   "t_us": 32905270,
+   "ev": "run_end",
+   "packets": 299,
+   "counts": {
+    "CONFORMS": 253,
+    "EXPECTED_SILENCE": 46
+   },
+   "per_class": {
+    "VALID": {
+     "n": 53,
+     "CONFORMS": 53
+    },
+    "EMPTY": {
+     "n": 37,
+     "CONFORMS": 37
+    },
+    "MAX_LEN": {
+     "n": 30,
+     "CONFORMS": 30
+    },
+    "OVERLENGTH": {
+     "n": 47,
+     "CONFORMS": 47
+    },
+    "BAD_CHECKSUM": {
+     "n": 47,
+     "CONFORMS": 47
+    },
+    "TRUNCATED": {
+     "n": 29,
+     "EXPECTED_SILENCE": 29
+    },
+    "RANDOM": {
+     "n": 29,
+     "CONFORMS": 29
+    },
+    "BAD_HEADER": {
+     "n": 17,
+     "EXPECTED_SILENCE": 17
+    },
+    "BAD_LEN": {
+     "n": 6,
+     "CONFORMS": 6
+    },
+    "SEQ_JUMP": {
+     "n": 4,
+     "CONFORMS": 4
+    }
+   },
+   "verdict": "COMPLETED",
+   "log_overflow": 0,
+   "hb_overflow": 0
+  }
+ },
+ {
+  "run": "uart_F5_s3235831001",
+  "proto": "uart",
+  "fault": 5,
+  "fault_desc": "max-length DATA with payload[0]==0xFF -> reset",
+  "seed": 3235831001,
+  "flashed": true,
+  "completed": true,
+  "events": {
+   "run_start": 1,
+   "diag": 7,
+   "tx": 299,
+   "rx": 251,
+   "outcome": 299,
+   "run_end": 1
+  },
+  "outcomes": {
+   "CONFORMS": 251,
+   "EXPECTED_SILENCE": 48
+  },
+  "liveness_loss": [],
+  "recovery": [],
+  "diag_last": {
+   "n": 857,
+   "t_us": 32905398,
+   "ev": "diag",
+   "boot": 1,
+   "flags": 3,
+   "fcount": 0,
+   "fseq": 0
+  },
+  "run_end": {
+   "n": 858,
+   "t_us": 32905474,
+   "ev": "run_end",
+   "packets": 299,
+   "counts": {
+    "CONFORMS": 251,
+    "EXPECTED_SILENCE": 48
+   },
+   "per_class": {
+    "VALID": {
+     "n": 59,
+     "CONFORMS": 59
+    },
+    "EMPTY": {
+     "n": 35,
+     "CONFORMS": 35
+    },
+    "MAX_LEN": {
+     "n": 21,
+     "CONFORMS": 21
+    },
+    "OVERLENGTH": {
+     "n": 50,
+     "CONFORMS": 50
+    },
+    "BAD_CHECKSUM": {
+     "n": 50,
+     "CONFORMS": 50
+    },
+    "TRUNCATED": {
+     "n": 34,
+     "EXPECTED_SILENCE": 34
+    },
+    "RANDOM": {
+     "n": 24,
+     "CONFORMS": 24
+    },
+    "BAD_HEADER": {
+     "n": 14,
+     "EXPECTED_SILENCE": 14
+    },
+    "BAD_LEN": {
+     "n": 9,
+     "CONFORMS": 9
+    },
+    "SEQ_JUMP": {
+     "n": 3,
+     "CONFORMS": 3
+    }
+   },
+   "verdict": "COMPLETED",
+   "log_overflow": 0,
+   "hb_overflow": 0
+  }
+ },
+ {
+  "run": "uart_F5_s3235831002",
+  "proto": "uart",
+  "fault": 5,
+  "fault_desc": "max-length DATA with payload[0]==0xFF -> reset",
+  "seed": 3235831002,
+  "flashed": true,
+  "completed": true,
+  "events": {
+   "run_start": 1,
+   "diag": 7,
+   "tx": 299,
+   "rx": 268,
+   "outcome": 299,
+   "run_end": 1
+  },
+  "outcomes": {
+   "CONFORMS": 268,
+   "EXPECTED_SILENCE": 31
+  },
+  "liveness_loss": [],
+  "recovery": [],
+  "diag_last": {
+   "n": 874,
+   "t_us": 32904684,
+   "ev": "diag",
+   "boot": 1,
+   "flags": 3,
+   "fcount": 0,
+   "fseq": 0
+  },
+  "run_end": {
+   "n": 875,
+   "t_us": 32904761,
+   "ev": "run_end",
+   "packets": 299,
+   "counts": {
+    "CONFORMS": 268,
+    "EXPECTED_SILENCE": 31
+   },
+   "per_class": {
+    "VALID": {
+     "n": 61,
+     "CONFORMS": 61
+    },
+    "EMPTY": {
+     "n": 31,
+     "CONFORMS": 31
+    },
+    "MAX_LEN": {
+     "n": 38,
+     "CONFORMS": 38
+    },
+    "OVERLENGTH": {
+     "n": 54,
+     "CONFORMS": 54
+    },
+    "BAD_CHECKSUM": {
+     "n": 42,
+     "CONFORMS": 42
+    },
+    "TRUNCATED": {
+     "n": 17,
+     "EXPECTED_SILENCE": 17
+    },
+    "RANDOM": {
+     "n": 31,
+     "CONFORMS": 31
+    },
+    "BAD_HEADER": {
+     "n": 14,
+     "EXPECTED_SILENCE": 14
+    },
+    "BAD_LEN": {
+     "n": 8,
+     "CONFORMS": 8
+    },
+    "SEQ_JUMP": {
+     "n": 3,
+     "CONFORMS": 3
+    }
+   },
+   "verdict": "COMPLETED",
+   "log_overflow": 0,
+   "hb_overflow": 0
+  }
+ },
+ {
+  "run": "uart_F5_s3235831003",
+  "proto": "uart",
+  "fault": 5,
+  "fault_desc": "max-length DATA with payload[0]==0xFF -> reset",
+  "seed": 3235831003,
+  "flashed": true,
+  "completed": true,
+  "events": {
+   "run_start": 1,
+   "diag": 7,
+   "tx": 299,
+   "rx": 253,
+   "outcome": 299,
+   "run_end": 1
+  },
+  "outcomes": {
+   "CONFORMS": 253,
+   "EXPECTED_SILENCE": 46
+  },
+  "liveness_loss": [],
+  "recovery": [],
+  "diag_last": {
+   "n": 859,
+   "t_us": 32905917,
+   "ev": "diag",
+   "boot": 1,
+   "flags": 3,
+   "fcount": 0,
+   "fseq": 0
+  },
+  "run_end": {
+   "n": 860,
+   "t_us": 32905994,
+   "ev": "run_end",
+   "packets": 299,
+   "counts": {
+    "CONFORMS": 253,
+    "EXPECTED_SILENCE": 46
+   },
+   "per_class": {
+    "VALID": {
+     "n": 53,
+     "CONFORMS": 53
+    },
+    "EMPTY": {
+     "n": 37,
+     "CONFORMS": 37
+    },
+    "MAX_LEN": {
+     "n": 30,
+     "CONFORMS": 30
+    },
+    "OVERLENGTH": {
+     "n": 47,
+     "CONFORMS": 47
+    },
+    "BAD_CHECKSUM": {
+     "n": 47,
+     "CONFORMS": 47
+    },
+    "TRUNCATED": {
+     "n": 29,
+     "EXPECTED_SILENCE": 29
+    },
+    "RANDOM": {
+     "n": 29,
+     "CONFORMS": 29
+    },
+    "BAD_HEADER": {
+     "n": 17,
+     "EXPECTED_SILENCE": 17
+    },
+    "BAD_LEN": {
+     "n": 6,
+     "CONFORMS": 6
+    },
+    "SEQ_JUMP": {
+     "n": 4,
+     "CONFORMS": 4
+    }
+   },
+   "verdict": "COMPLETED",
+   "log_overflow": 0,
+   "hb_overflow": 0
+  }
+ }
+]

@@ -1,45 +1,14 @@
-#pragma once
-#include "../core/types.h"
-
-// ============================================
-// Indicators
-//
-// Controls LEDs and buzzer using PWM.
-// All operations are non-blocking:
-//   - LEDs: set on/off immediately
-//   - Buzzer: beep for specified duration, returns immediately
-//
-// The buzzer uses a timer-based approach so it
-// doesn't block the main loop.
-// ============================================
-
-// Initialize all indicators
-void indicators_init(void);
-
-// LED control
-void indicators_led_pass_on(void);
-void indicators_led_pass_off(void);
-void indicators_led_fail_on(void);
-void indicators_led_fail_off(void);
-void indicators_led_active_on(void);
-void indicators_led_active_off(void);
-
-// All LEDs off
-void indicators_all_leds_off(void);
-
-// Buzzer — non-blocking beep
-// Returns immediately; beep plays in background
-void indicators_beep_start(uint32_t durationMs);
-void indicators_beep_stop(void);
-
-// Update — call every loop iteration
-// Handles non-blocking buzzer timing
-void indicators_update(void);
-
-// Self-test — brief visual/audio confirmation
-void indicators_self_test(void);
-
-// Set fail LED state (convenience)
-void indicators_set_fail(bool active);
-void indicators_set_pass(bool active);
-void indicators_set_active(bool active);
+// ui/indicators.h -- LEDs, optional buzzer, debounced SELECT/BACK buttons. Arduino-only (COMPILED).
+// Only BTN_SELECT(25) and BTN_BACK(14) are configured; BTN_UP (GPIO12, MTDI strapping) and BTN_DOWN are left untouched
+// until the strapping review (DL-003 item 2) is closed.
+#ifndef AF_UI_INDICATORS_H
+#define AF_UI_INDICATORS_H
+#include <stdint.h>
+namespace indicators {
+void begin();                       // all outputs LOW (safe state), buzzer pin untouched when AF_BUZZER=NONE
+void run_state(bool active, int verdict);   // verdict: runner::Verdict or -1
+void buzzer_beep(uint8_t pattern);
+enum Button : uint8_t { NONE = 0, SELECT = 1, BACK = 2 };
+Button poll_buttons(uint64_t now_us);       // debounced (50 ms) press edge
+}
+#endif
